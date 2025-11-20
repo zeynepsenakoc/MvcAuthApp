@@ -1,0 +1,262 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<div class="container mt-4">
+    <h3 class="mb-3 text-primary fw-bold">
+        <i class="bi bi-people"></i> @T["UserManagement"]
+    </h3>
+
+    <!-- Tek anti-forgery token (JS için) -->
+    @Html.AntiForgeryToken()
+
+    <div class="table-responsive">
+        <table id="usersTable" class="table table-striped align-middle" style="width:100%">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>@T["Username"]</th>
+                    <th>@T["Email"]</th>
+                    <th>@T["EmailVerification"]</th>
+                    <th>@T["Role"]</th>
+                    <th>@T["ActiveSessions"]</th>
+                    <th>@T["FailedAttempts"]</th>
+                    <th>@T["Lockout"]</th>
+                    <th>@T["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+
+@section Scripts {
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+    $(document).ready(function () {
+        if ($.fn.DataTable.isDataTable('#usersTable')) {
+            $('#usersTable').DataTable().clear().destroy(true);
+        }
+        const antiToken = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        // DataTables init
+        const table = $('#usersTable').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: {
+                url: '/Admin/GetUsersData',
+                type: 'POST',
+                headers: { 'X-CSRF-TOKEN': antiToken }
+            },
+            pageLength: 10,
+            lengthMenu: [5, 10, 20, 50],
+            language: { 
+                url: (function() {
+                        // aktif kültürü al
+                        const culture = '@System.Threading.Thread.CurrentThread.CurrentUICulture.Name';
+                        // fallback resx Türkçe olduğu için, Türkçe için özel kontrol ekliyoruz
+                        const isTurkishFallback = culture === 'tr-TR' || culture === '' || culture === 'default';
+
+                        const map = {
+                            'en-US': 'en-GB.json',
+                            'fr-FR': 'fr-FR.json',
+                            'de-DE': 'de-DE.json',
+                            'ar-SA': 'ar.json'
+                        };
+                        // Eğer fallback Türkçeyse, tr.json kullan; değilse listedeki dil veya İngilizce
+                        const selected = isTurkishFallback ? 'tr.json' : (map[culture] || 'en-GB.json');
+                        return `https://cdn.datatables.net/plug-ins/1.13.8/i18n/${selected}`;
+                    })()
+                },
+
+            infoCallback: function (settings, start, end, max, total, pre) {
+                const infoElement = $('#usersTable_info');
+                if (infoElement.length) {
+                    return pre;
+                }
+                if (!infoElement.text() !== pre) {
+                        infoElement.text(pre);
+                }
+                
+                return ''; // DataTables kendi ikinciyi eklemesin
+            },
+              
+            columns: [
+                { data: 'id' },
+                { data: 'username' },
+                { data: 'email' },
+                {
+                    data: 'emailConfirmed',
+                    render: data => data
+                        ? '<span class="badge bg-success">@T["Verified"]</span>'
+                        : '<span class="badge bg-secondary">@T["Pending"]</span>'
+                },
+                { 
+                    data: 'role',
+                    render: function (data, type, row) {
+                        return `
+                            <select class="form-select form-select-sm js-role-select" data-id="${row.id}">
+                                <option value="User" ${data === "User" ? "selected" : ""}>@T["User"]</option>
+                                <option value="Admin" ${data === "Admin" ? "selected" : ""}>@T["Admin"]</option>
+                            </select>
+                        `;
+                    }
+                },
+                { data: 'activeSessions' },
+                { data: 'failedLoginAttempts' },
+                {
+                    data: 'lockoutEnd',
+                    render: data => data
+                        ? '<span class="badge bg-danger">@T["Locked"]</span>'
+                        : '<span class="badge bg-success">@T["Open"]</span>'
+                },
+                {
+                    data: null, orderable: false, searchable: false,
+                    render: row => `
+                        <button class="btn btn-sm btn-outline-secondary js-unlock-btn" 
+                                data-id="${row.id}" data-username="${row.username}" 
+                                ${(row.lockoutEnd ? "" : "disabled")}>
+                            <i class="bi bi-unlock"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger js-delete-btn" 
+                                data-id="${row.id}" data-username="${row.username}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-success js-confirm-btn" 
+                                data-id="${row.id}" data-username="${row.username}" 
+                                ${(row.emailConfirmed ? "disabled" : "")}>
+                            <i class="bi bi-envelope-check"></i>
+                        </button>
+                    `
+                }
+            ]
+        });
+
+        // Kullanıcı sil
+        $('#usersTable').on('click', '.js-delete-btn', async function () {
+            const id = this.dataset.id;
+            const username = this.dataset.username;
+            const result = await Swal.fire({
+                title: `@T["DeleteUserTitle", "${username}"]`,
+                icon: 'warning', showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: '@T["DeleteConfirmButton"]',
+                cancelButtonText: '@T["CancelButton"]'
+            });
+            if (!result.isConfirmed) return;
+            try {
+                const res = await fetch('/Admin/DeleteAjax', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': antiToken },
+                    body: JSON.stringify({ id })
+                });
+                const data = await res.json();
+                table.ajax.reload(null, false);
+                Swal.fire({ toast: true, icon: 'success', title: data.message, position: 'top-end', timer: 2000, showConfirmButton: false });
+            } catch (e) {
+                Swal.fire('@T["ErrorTitle"]', e.message, 'error');
+            }
+        });
+
+        // Kilit aç
+        $('#usersTable').on('click', '.js-unlock-btn', async function () {
+            const id = this.dataset.id;
+            const username = this.dataset.username;
+            const result = await Swal.fire({
+                title: `@T["UnlockUserTitle", "${username}"]`,
+                icon: 'question', showCancelButton: true,
+                confirmButtonText: '@T["UnlockConfirmButton"]',
+                cancelButtonText: '@T["CancelButton"]'
+            });
+            if (!result.isConfirmed) return;
+            try {
+                const res = await fetch('/Admin/UnlockAjax', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': antiToken },
+                    body: JSON.stringify({ id })
+                });
+                const data = await res.json();
+                table.ajax.reload(null, false);
+                Swal.fire({ toast: true, icon: 'success', title: data.message, position: 'top-end', timer: 2000, showConfirmButton: false });
+            } catch (e) {
+                Swal.fire('@T["ErrorTitle"]', e.message, 'error');
+            }
+        });
+
+        // Email doğrula
+        $('#usersTable').on('click', '.js-confirm-btn', async function () {
+            const id = this.dataset.id;
+            const username = this.dataset.username;
+            const result = await Swal.fire({
+                title: `@T["ConfirmEmailTitle", "${username}"]`,
+                icon: 'info', showCancelButton: true,
+                confirmButtonText: '@T["ConfirmEmailButton"]',
+                cancelButtonText: '@T["CancelButton"]'
+            });
+            if (!result.isConfirmed) return;
+            try {
+                const res = await fetch('/Admin/ConfirmEmailAjax', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': antiToken },
+                    body: JSON.stringify({ id })
+                });
+                const data = await res.json();
+                table.ajax.reload(null, false);
+                Swal.fire({ toast: true, icon: 'success', title: data.message, position: 'top-end', timer: 2000, showConfirmButton: false });
+            } catch (e) {
+                Swal.fire('@T["ErrorTitle"]', e.message, 'error');
+            }
+        });
+
+        //rol değiştir
+        $('#usersTable').on('change', '.js-role-select', async function () {
+            const id = this.dataset.id;
+            const newRole = this.value;
+
+            try {
+                const res = await fetch('/Admin/UpdateRoleAjax', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': antiToken
+                    },
+                    body: JSON.stringify({ id: id, role: newRole })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        toast: true,
+                        icon: data.message.includes("zaten") ? 'info' : 'success',
+                        title: data.message,
+                        position: 'top-end',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                    table.ajax.reload(null, false);
+                }else {
+                    Swal.fire('@T["ErrorTitle"]', data.message, 'error');
+                }
+            } catch (e) {
+                Swal.fire('@T["ErrorTitle"]', data.message, 'error');
+            }
+        });
+    });
+    </script>
+}

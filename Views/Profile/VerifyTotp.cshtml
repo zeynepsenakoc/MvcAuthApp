@@ -1,0 +1,125 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["TotpVerifyTitle"];
+    var recoveryLeft = ViewBag.RecoveryLeft ?? 0;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <!-- Adım göstergesi -->
+            <div class="mb-3 text-center">
+                <span class="badge bg-secondary me-1">1. @T["ScanQr"]</span>
+                <span class="badge bg-primary me-1">2. @T["VerifyCode"]</span>
+                <span class="badge bg-light text-dark">3. @T["BackupCodes"]</span>
+            </div>
+
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-body">
+                    <h4 class="text-center mb-3">@T["EnterTotpCode"]</h4>
+                    <p class="text-muted text-center mb-4">
+                        @T["TotpInstruction"]
+                    </p>
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger text-center">@TempData["Error"]</div>
+                    }
+
+                    <!-- Sayaç -->
+                    <div class="text-center mb-3">
+                        <small>@T["CodeRefreshCountdown"] <span id="countdown">30</span> @T["Seconds"]</small>
+                    </div>
+
+                    <!-- OTP Form -->
+                    <form asp-action="VerifyTotp" method="post" id="otpForm">
+                        @Html.AntiForgeryToken()
+
+                        <div class="d-flex justify-content-between mb-4">
+                            @for (int i = 0; i < 6; i++)
+                            {
+                                <input type="text"
+                                       maxlength="1"
+                                       class="form-control text-center fs-3 otp-input"
+                                       style="width: 48px; height: 58px; border-radius: 10px;"
+                                       inputmode="numeric"
+                                       pattern="[0-9]*" />
+                            }
+                        </div>
+
+                        <input type="hidden" id="otpCode" name="code" />
+
+                        <button type="submit" class="btn btn-success w-100 fw-bold">
+                            <i class="bi bi-shield-lock me-1"></i> @T["VerifyAndContinue"]
+                        </button>
+                    </form>
+
+                    <!-- Recovery kod fallback -->
+                    <div class="alert alert-light border mt-4">
+                        <h6 class="fw-bold">@T["CantAccessPhone"]</h6>
+                        <p class="mb-1">@T["UseBackupCode"]</p>
+                        <p class="mb-0">
+                            @T["RemainingCodes"]: <strong>@recoveryLeft</strong>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const inputs = document.querySelectorAll(".otp-input");
+        const otpCode = document.getElementById("otpCode");
+        const form = document.getElementById("otpForm");
+
+        // Sayaç
+        let sec = 30;
+        const countdownEl = document.getElementById("countdown");
+        const timer = setInterval(() => {
+            sec--;
+            if (countdownEl) countdownEl.textContent = sec;
+            if (sec <= 0) {
+                sec = 30; // tekrar başlat
+            }
+        }, 1000);
+
+        // Input davranışları
+        inputs.forEach((input, index) => {
+            input.addEventListener("input", () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                updateHiddenField();
+                if (otpCode.value.length === 6) form.submit();
+            });
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Backspace" && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+
+            input.addEventListener("paste", (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData("text").trim();
+                if (/^\d{6}$/.test(pasted)) {
+                    [...pasted].forEach((digit, i) => {
+                        if (inputs[i]) inputs[i].value = digit;
+                    });
+                    updateHiddenField();
+                    form.submit();
+                }
+            });
+        });
+
+        function updateHiddenField() {
+            otpCode.value = Array.from(inputs).map(i => i.value).join("");
+        }
+    </script>
+}

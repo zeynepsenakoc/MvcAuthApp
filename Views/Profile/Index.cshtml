@@ -1,0 +1,118 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+@model MvcAuthApp.Models.User
+
+@{
+    ViewData["Title"] = T["MyProfile"];
+}
+
+<div class="container mt-4">
+
+    <!-- Mesaj Kutuları -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body text-center">
+
+                    <!-- Avatar -->
+                    <img src="@(string.IsNullOrEmpty(Model.ProfileImagePath)
+                        ? Url.Content("~/images/default-avatar.png")
+                        : Model.ProfileImagePath)"
+                         alt="@T["ProfilePhoto"]"
+                         class="rounded-circle mb-3 border border-2 shadow-sm"
+                         width="120" height="120"
+                         style="object-fit: cover;" />
+
+                    <!-- Görünen Ad -->
+                    <h4 class="card-title">@(!string.IsNullOrEmpty(Model.DisplayName) ? Model.DisplayName : Model.Username)</h4>
+                    <p class="text-muted">@Model.Email</p>
+
+                    <hr />
+
+                    <!-- Detaylar -->
+                    <dl class="row text-start">
+                        <dt class="col-sm-4">@T["Username"]</dt>
+                        <dd class="col-sm-8">@Model.Username</dd>
+
+                        <dt class="col-sm-4">@T["Role"]</dt>
+                        <dd class="col-sm-8"><span class="badge bg-primary">@Model.Role</span></dd>
+
+                        <dt class="col-sm-4">@T["Theme"]</dt>
+                        <dd class="col-sm-8">@(!string.IsNullOrEmpty(Model.Theme) ? Model.Theme : T["DefaultTheme"])</dd>
+
+                        <dt class="col-sm-4">@T["LanguageLocale"]</dt>
+                        <dd class="col-sm-8">@(!string.IsNullOrEmpty(Model.Locale) ? Model.Locale : "tr-TR")</dd>
+
+                        <dt class="col-sm-4">@T["EmailVerification"]</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.EmailConfirmed)
+                            {
+                                <span class="badge bg-success">@T["Verified"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@T["Pending"]</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4">@T["TwoFactorAuth"]</dt>
+                        <dd class="col-sm-8">
+                            <form asp-action="ToggleTwoFactor" method="post">
+                                @Html.AntiForgeryToken()
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="twoFactorSwitch"
+                                           name="enable" value="true"
+                                           onchange="this.form.submit()"
+                                           @(Model.TwoFactorEnabled ? "checked" : "") />
+                                    <label class="form-check-label" for="twoFactorSwitch">
+                                        @(Model.TwoFactorEnabled ? T["Enabled"] : T["Disabled"])
+                                    </label>
+                                </div>
+                            </form>
+                        </dd>
+                    </dl>
+
+                    @if (Model.TwoFactorEnabled && !string.IsNullOrEmpty(Model.TotpSecretKey))
+                    {
+                        <div class="mt-2">
+                            <a asp-action="RecoveryCodes" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-shield-lock"></i> @T["ViewOrRefreshRecoveryCodes"]
+                            </a>
+                        </div>
+                    }
+
+                    <div class="mt-3">
+                        <a asp-action="Edit" class="btn btn-outline-primary">
+                            <i class="bi bi-pencil"></i> @T["EditProfile"]
+                        </a>
+                    </div>
+
+                    <div class="mt-2">
+                        <a asp-controller="Auth" asp-action="ChangePassword" class="btn btn-outline-danger">
+                            <i class="bi bi-key"></i> @T["ChangePassword"]
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,217 @@
+﻿@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="@System.Threading.Thread.CurrentThread.CurrentUICulture.Name"
+      dir="@(System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith("ar") ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MvcAuthApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MvcAuthApp.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+    <style>
+       body, .navbar, .card, footer, .form-control, .form-select, .dropdown-menu {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+       }
+
+        #themeToggle {
+            transition: transform 0.2s ease;
+        }
+        
+        #themeToggle:hover {
+            transform: rotate(20deg) scale(1.1);
+        }
+    </style>
+</head>
+
+<body class="theme-light">
+<header>
+    <nav class="navbar navbar-expand-lg shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-shield-lock"></i> MvcAuthApp
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Sol Menü -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">@T["Home"]</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Privacy">@T["Privacy"]</a></li>
+                    
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-gear"></i> @T["Admin"]
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Users">@T["Users"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Logs">@T["AuditLogs"]</a></li>
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Settings">@T["Settings"]</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+
+                <!-- Sağ Menü -->
+               <ul class="navbar-nav ms-auto align-items-center">
+                   @{
+                        // Varsayılan resim
+                        string? profileImage = Url.Content("~/images/default-avatar.png");
+
+                        // Eğer user context’ten geldiyse ve resmi varsa, değiştir
+                        var user = HttpContextAccessor.HttpContext?.Items["User"] as MvcAuthApp.Models.User;
+                        if (!string.IsNullOrWhiteSpace(user?.ProfileImagePath))
+                        {
+                           profileImage = Url.Content(user.ProfileImagePath);
+                        }
+                    }
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item dropdown ms-2 me-2">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                               <img src="@profileImage" class="rounded-circle me-2 border avatar-img" style="width:32px;height:32px;object-fit:cover;" alt="Avatar" />
+                              <span class="fw-semibold">@User.Identity!.Name</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li class="px-3 py-2 small text-muted">@T["Hello"] @User.Identity!.Name</li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" asp-controller="Profile" asp-action="Index">
+                                        <i class="bi bi-person-circle"></i> <span>@T["Profile"]</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" asp-controller="Profile" asp-action="Sessions">
+                                        <i class="bi bi-laptop"></i> <span>@T["MySessions"]</span>
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form asp-controller="Auth" asp-action="Logout" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button class="dropdown-item d-flex align-items-center gap-2 text-danger" type="submit">
+                                            <i class="bi bi-box-arrow-right"></i> <span>@T["Logout"]</span>
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-outline-light btn-sm" asp-controller="Auth" asp-action="LoginRegister">
+                                <i class="bi bi-box-arrow-in-right"></i> @T["LoginRegister"]
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Tema -->
+                    <li class="nav-item ms-3">
+                        <button id="themeToggle" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-sun-fill" id="themeIcon"></i>
+                        </button>
+                    </li>
+
+                    <!-- Dil -->
+                    <li class="nav-item dropdown ms-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="localeDropdown" data-bs-toggle="dropdown">
+                            🌍 <span id="currentLocaleText">@T["Language"]</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="localeDropdown" id="localeMenu">
+                            <li><a class="dropdown-item locale-option" data-locale="tr-TR">🇹🇷 Türkçe</a></li>
+                            <li><a class="dropdown-item locale-option" data-locale="en-US">🇺🇸 English</a></li>
+                            <li><a class="dropdown-item locale-option" data-locale="de-DE">🇩🇪 Deutsch</a></li>
+                            <li><a class="dropdown-item locale-option" data-locale="fr-FR">🇫🇷 Français</a></li>
+                            <li><a class="dropdown-item locale-option" data-locale="ar-SA">🇸🇦 عربي</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container mt-4">
+    <main role="main" class="pb-3">
+        <partial name="_Alerts" />
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="border-top footer text-muted mt-5 py-3">
+    <div class="container text-center small">
+        <div class="text-muted mb-2" style="opacity: 0.8;">
+            🌍 Culture: @System.Globalization.CultureInfo.CurrentCulture.Name | 
+            UI: @System.Globalization.CultureInfo.CurrentUICulture.Name
+        </div>
+        
+        <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-2">
+            <span>&copy; 2025 - <strong>MvcAuthApp</strong></span>
+            <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none">
+                <i class="bi bi-shield-lock"></i> @T["Privacy"]
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script>
+    //Eğer localStorage'da "newProfileImage" varsa navbar'ı güncelle dnamik yapıoz
+    document.addEventListener("DOMContentLoaded", function () {
+        const newAvatar = localStorage.getItem("newProfileImage");
+        if (newAvatar) {
+            const img = document.querySelector("img.avatar-img");
+            if (img) img.src = newAvatar + "?t=" + new Date().getTime(); //cache bypass
+         localStorage.removeItem("newProfileImage");
+        }
+    });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    //dil değiştirici linkleri seç
+    const localeOptions = document.querySelectorAll(".locale-option");
+
+    localeOptions.forEach(option => {
+        option.addEventListener("click", async (e) => {
+            e.preventDefault();
+
+            const locale = e.target.dataset.locale;
+            const currentUrl = window.location.pathname + window.location.search;
+
+            try {
+                const response = await fetch("/Locale/Set", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded"},
+                    body: new URLSearchParams({ culture: locale, returnUrl: currentUrl })
+                });
+
+                if (response.ok) {
+                    //cookie güncellendi sayfayı yenile
+                    window.location.reload();
+                } else {
+                    alert("Dil değiştirilemedi!");
+                }
+            } catch (error) {
+                console.error("Locale set error:", error);
+            }
+        });
+    });
+});
+</script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

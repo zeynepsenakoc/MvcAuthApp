@@ -1,0 +1,40 @@
+@{
+    var error = TempData["Error"] as string;
+    var message = TempData["Message"] as string;
+}
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <div id="alertBox" class="alert alert-danger alert-dismissible fade show shadow-sm animate__animated animate__fadeInDown" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        @error
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div id="alertBox" class="alert alert-success alert-dismissible fade show shadow-sm animate__animated animate__fadeInDown" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        @message
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const alertBox = document.getElementById("alertBox");
+            if (alertBox) {
+                // 1️⃣ Fade-in animasyonu zaten animate.css ile
+                // 2️⃣ 3.5 saniye sonra otomatik kapanma efekti
+                setTimeout(() => {
+                    alertBox.classList.remove("show");
+                    alertBox.classList.add("animate__fadeOutUp");
+                    setTimeout(() => alertBox.remove(), 800);
+                }, 3500);
+            }
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+}

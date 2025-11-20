@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- Navigation -->
+  <data name="Home" xml:space="preserve"><value>Ana Sayfa</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Gizlilik</value></data>
+  <data name="Admin" xml:space="preserve"><value>Yönetici</value></data>
+  <data name="Users" xml:space="preserve"><value>Kullanıcılar</value></data>
+  <data name="AuditLogs" xml:space="preserve"><value>Denetim Kayıtları</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Profile" xml:space="preserve"><value>Profil</value></data>
+  <data name="MySessions" xml:space="preserve"><value>Oturumlarım</value></data>
+  <data name="Logout" xml:space="preserve"><value>Çıkış Yap</value></data>
+  <data name="LoginRegister" xml:space="preserve"><value>Giriş / Kayıt Ol</value></data>
+  <data name="Hello" xml:space="preserve"><value>Merhaba</value></data>
+  <data name="Culture" xml:space="preserve"><value>Kültür</value></data>
+  <data name="FooterCopyright" xml:space="preserve"><value>© 2025 - MvcAuthApp</value></data>
+
+  <!-- Authentication -->
+  <data name="Login" xml:space="preserve"><value>Giriş Yap</value></data>
+  <data name="Register" xml:space="preserve"><value>Kayıt Ol</value></data>
+  <data name="UsernameOrEmail" xml:space="preserve"><value>Kullanıcı Adı veya E-posta</value></data>
+  <data name="Password" xml:space="preserve"><value>Şifre</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>Şifreyi Onayla</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Beni Hatırla</value></data>
+  <data name="ForgotPassword" xml:space="preserve"><value>Şifremi Unuttum</value></data>
+  <data name="Email" xml:space="preserve"><value>E-posta</value></data>
+  <data name="SendResetLink" xml:space="preserve"><value>Sıfırlama Bağlantısı Gönder</value></data>
+  <data name="BackToLogin" xml:space="preserve"><value>Giriş Ekranına Dön</value></data>
+
+  <!-- Auth Mesajları -->
+  <data name="LoginSuccess" xml:space="preserve"><value>Giriş başarılı!</value></data>
+  <data name="InvalidCredentials" xml:space="preserve"><value>Kullanıcı adı veya şifre hatalı.</value></data>
+  <data name="AccountLocked" xml:space="preserve"><value>Hesabınız geçici olarak kilitlendi. Lütfen daha sonra tekrar deneyin.</value></data>
+  <data name="EmailVerificationRequired" xml:space="preserve"><value>E-posta adresinizi doğrulamanız gerekiyor.</value></data>
+  <data name="PasswordResetSent" xml:space="preserve"><value>Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.</value></data>
+  <data name="RegistrationSuccess" xml:space="preserve"><value>Kayıt işlemi başarıyla tamamlandı! Lütfen e-posta adresinizi doğrulayın.</value></data>
+  <data name="LogoutSuccess" xml:space="preserve"><value>Çıkış başarılı.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Bir hata oluştu, lütfen tekrar deneyin.</value></data>
+
+    <!-- Profile -->
+  <data name="ProfileUpdated" xml:space="preserve"><value>Profil bilgileri başarıyla güncellendi.</value></data>
+  <data name="ProfileUpdateError" xml:space="preserve"><value>Profil güncellenirken bir hata oluştu.</value></data>
+  <data name="ChangePassword" xml:space="preserve"><value>Şifreyi Değiştir</value></data>
+  <data name="CurrentPassword" xml:space="preserve"><value>Mevcut Şifre</value></data>
+  <data name="NewPassword" xml:space="preserve"><value>Yeni Şifre</value></data>
+  <data name="PasswordChangedSuccess" xml:space="preserve"><value>Şifre başarıyla değiştirildi.</value></data>
+  <data name="PasswordChangeFailed" xml:space="preserve"><value>Şifre değiştirme işlemi başarısız oldu.</value></data>
+
+  <!-- Alerts & Notifications -->
+  <data name="Success" xml:space="preserve"><value>İşlem başarılı.</value></data>
+  <data name="Error" xml:space="preserve"><value>Bir hata oluştu.</value></data>
+  <data name="Warning" xml:space="preserve"><value>Uyarı</value></data>
+  <data name="Info" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="SaveChanges" xml:space="preserve"><value>Değişiklikleri Kaydet</value></data>
+  <data name="Cancel" xml:space="preserve"><value>İptal Et</value></data>
+  <data name="Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="ConfirmDelete" xml:space="preserve"><value>Bu kaydı silmek istediğinizden emin misiniz?</value></data>
+  <data name="DeletedSuccessfully" xml:space="preserve"><value>Silme işlemi başarıyla tamamlandı.</value></data>
+  <data name="ActionNotAllowed" xml:space="preserve"><value>Bu işlemi gerçekleştirme yetkiniz yok.</value></data>
+
+  <!-- Email & Verification -->
+  <data name="EmailVerificationSent" xml:space="preserve"><value>Doğrulama e-postası gönderildi.</value></data>
+  <data name="EmailAlreadyVerified" xml:space="preserve"><value>E-posta adresiniz zaten doğrulanmış.</value></data>
+  <data name="EmailVerified" xml:space="preserve"><value>E-posta adresiniz başarıyla doğrulandı.</value></data>
+  <data name="VerificationFailed" xml:space="preserve"><value>E-posta doğrulaması başarısız oldu.</value></data>
+
+  <!-- Genel -->
+  <data name="Loading" xml:space="preserve"><value>Yükleniyor...</value></data>
+  <data name="NoData" xml:space="preserve"><value>Gösterilecek veri yok.</value></data>
+  <data name="GoBack" xml:space="preserve"><value>Geri Dön</value></data>
+  <data name="Next" xml:space="preserve"><value>İleri</value></data>
+  <data name="Previous" xml:space="preserve"><value>Geri</value></data>
+  <data name="Search" xml:space="preserve"><value>Ara</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filtrele</value></data>
+  <data name="Submit" xml:space="preserve"><value>Gönder</value></data>
+
+    <!-- Dashboard -->
+  <data name="Dashboard" xml:space="preserve"><value>Kontrol Paneli</value></data>
+  <data name="WelcomeBack" xml:space="preserve"><value>Tekrar hoş geldiniz!</value></data>
+  <data name="SystemOverview" xml:space="preserve"><value>Sistem Genel Görünümü</value></data>
+  <data name="ActiveUsers" xml:space="preserve"><value>Aktif Kullanıcılar</value></data>
+  <data name="RegisteredUsers" xml:space="preserve"><value>Kayıtlı Kullanıcılar</value></data>
+  <data name="NewRegistrations" xml:space="preserve"><value>Yeni Kayıtlar</value></data>
+  <data name="SystemHealth" xml:space="preserve"><value>Sistem Durumu</value></data>
+  <data name="Uptime" xml:space="preserve"><value>Çalışma Süresi</value></data>
+  <data name="ViewDetails" xml:space="preserve"><value>Detayları Gör</value></data>
+
+  <!-- Users -->
+  <data name="UserManagement" xml:space="preserve"><value>Kullanıcı Yönetimi</value></data>
+  <data name="UserList" xml:space="preserve"><value>Kullanıcı Listesi</value></data>
+  <data name="AddUser" xml:space="preserve"><value>Yeni Kullanıcı Ekle</value></data>
+  <data name="EditUser" xml:space="preserve"><value>Kullanıcıyı Düzenle</value></data>
+  <data name="DeleteUser" xml:space="preserve"><value>Kullanıcıyı Sil</value></data>
+  <data name="UserRole" xml:space="preserve"><value>Kullanıcı Rolü</value></data>
+  <data name="UserStatus" xml:space="preserve"><value>Durum</value></data>
+  <data name="Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Inactive" xml:space="preserve"><value>Pasif</value></data>
+  <data name="LastLogin" xml:space="preserve"><value>Son Giriş</value></data>
+  <data name="CreatedAt" xml:space="preserve"><value>Oluşturulma Tarihi</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Güncellenme Tarihi</value></data>
+  <data name="Actions" xml:space="preserve"><value>İşlemler</value></data>
+  <data name="Username" xml:space="preserve"><value>Kullanıcı Adı</value></data>
+  <data name="EmailVerification" xml:space="preserve"><value>E-posta Doğrulaması</value></data>
+  <data name="Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="ActiveSessions" xml:space="preserve"><value>Aktif Oturumlar</value></data>
+  <data name="FailedAttempts" xml:space="preserve"><value>Başarısız Giriş Denemeleri</value></data>
+  <data name="Lockout" xml:space="preserve"><value>Kilit Durumu</value></data>
+  <data name="UserDeleted" xml:space="preserve"><value>{0} kullanıcısı silindi.</value></data>
+
+  <!-- Audit Logs -->
+  <data name="AuditLogTitle" xml:space="preserve"><value>Denetim Kayıtları</value></data>
+  <data name="Timestamp" xml:space="preserve"><value>Zaman Damgası</value></data>
+  <data name="Event" xml:space="preserve"><value>Olay</value></data>
+  <data name="PerformedBy" xml:space="preserve"><value>İşlemi Yapan</value></data>
+  <data name="IPAddress" xml:space="preserve"><value>IP Adresi</value></data>
+  <data name="Description" xml:space="preserve"><value>Açıklama</value></data>
+
+  <!-- DataTables -->
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Tabloda ara...</value></data>
+  <data name="NoRecordsFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+  <data name="ShowingEntries" xml:space="preserve"><value>{0} kayıttan {1} - {2} arası gösteriliyor</value></data>
+  <data name="Show" xml:space="preserve"><value>Göster</value></data>
+  <data name="Entries" xml:space="preserve"><value>kayıt</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Önceki</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Sonraki</value></data>
+
+  <data name="AuditLogsTitle" xml:space="preserve"><value>Audit Log Kayıtları</value></data>
+  <data name="UserId" xml:space="preserve"><value>Kullanıcı ID</value></data>
+  <data name="Action" xml:space="preserve"><value>İşlem</value></data>
+  <data name="TargetUserId" xml:space="preserve"><value>Hedef Kullanıcı ID</value></data>
+  <data name="TargetUsername" xml:space="preserve"><value>Hedef Kullanıcı Adı</value></data>
+  <data name="Date" xml:space="preserve"><value>Tarih</value></data>
+
+  <data name="DeleteUserTitle" xml:space="preserve"><value>{0} silinsin mi?</value></data>
+  <data name="DeleteConfirmButton" xml:space="preserve"><value>Evet, sil</value></data>
+  <data name="CancelButton" xml:space="preserve"><value>Vazgeç</value></data>
+  <data name="UnlockUserTitle" xml:space="preserve"><value>{0} kilidi açılsın mı?</value></data>
+  <data name="UnlockConfirmButton" xml:space="preserve"><value>Evet, aç</value></data>
+  <data name="ConfirmEmailTitle" xml:space="preserve"><value>{0} e-posta doğrulansın mı?</value></data>
+  <data name="ConfirmEmailButton" xml:space="preserve"><value>Evet, doğrula</value></data>
+  <data name="SuccessTitle" xml:space="preserve"><value>Başarılı</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Hata</value></data>
+  <data name="InfoTitle" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>Uyarı</value></data>
+
+  <data name="Verified" xml:space="preserve"><value>Onaylı</value></data>
+  <data name="Pending" xml:space="preserve"><value>Bekliyor</value></data>
+  <data name="Locked" xml:space="preserve"><value>Kilitli</value></data>
+  <data name="Open" xml:space="preserve"><value>Açık</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Kilit Aç</value></data>
+  <data name="ConfirmEmail" xml:space="preserve"><value>E-posta Doğrula</value></data>
+
+  <data name="InvalidRole" xml:space="preserve"><value>Geçersiz rol.</value></data>
+  <data name="UserNotFound" xml:space="preserve"><value>Kullanıcı bulunamadı.</value></data>
+  <data name="RoleAlreadySelected" xml:space="preserve"><value>Rol zaten seçili.</value></data>
+  <data name="InvalidRequest" xml:space="preserve"><value>Geçersiz istek.</value></data>
+  <data name="UserUnlocked" xml:space="preserve"><value>{0} için kilit kaldırıldı.</value></data>
+  <data name="UserAlreadyUnlocked" xml:space="preserve"><value>{0} zaten açık.</value></data>
+  <data name="UserAlreadyVerified" xml:space="preserve"><value>{0} zaten doğrulanmış.</value></data>
+  <data name="EmailConfirmed" xml:space="preserve"><value>{0} için e-posta doğrulandı.</value></data>
+  <data name="EmailConfirmationFailed" xml:space="preserve"><value>{0} için e-posta doğrulanamadı.</value></data>
+  <data name="User" xml:space="preserve"><value>Kullanıcı</value></data>
+
+    <!-- Audit Logs (çok dilli destek için eklendi) -->
+
+  <data name="DeletedUser" xml:space="preserve"><value>Kullanıcı silindi</value></data>
+  <data name="RoleChanged" xml:space="preserve"><value>Rol değiştirildi</value></data>
+  <data name="Unlocked" xml:space="preserve"><value>Kilit açıldı</value></data>
+
+    <!-- PROFILE/INDEX -->
+  <data name="ProfileTitle" xml:space="preserve"><value>Profilim</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="EmailConfirmation" xml:space="preserve"><value>E-posta Onayı</value></data>
+  <data name="TwoFactorAuth" xml:space="preserve"><value>İki Aşamalı Doğrulama</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Etkin</value></data>
+  <data name="Disabled" xml:space="preserve"><value>Devre Dışı</value></data>
+  <data name="ViewRecoveryCodes" xml:space="preserve"><value>Recovery Kodlarını Görüntüle / Yenile</value></data>
+  <data name="EditProfile" xml:space="preserve"><value>Profili Düzenle</value></data>
+
+  <!-- PROFILE/EDIT -->
+  <data name="EditProfileTitle" xml:space="preserve"><value>Profili Düzenle</value></data>
+  <data name="DisplayName" xml:space="preserve"><value>Görünen Ad</value></data>
+  <data name="DisplayNamePlaceholder" xml:space="preserve"><value>Adınız veya takma adınız</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Açık</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Locale" xml:space="preserve"><value>Dil</value></data>
+  <data name="Save" xml:space="preserve"><value>Kaydet</value></data>
+
+  <!-- PROFILE/ENABLE TOTP -->
+  <data name="TotpSetupTitle" xml:space="preserve"><value>TOTP Kurulumu</value></data>
+  <data name="TotpSetupDescription" xml:space="preserve">
+      <value>Google Authenticator / Authy uygulamasını aç, aşağıdaki QR kodu tara. Taratamazsan altındaki gizli anahtarı elle gir.</value>
+  </data>
+  <data name="SecretKeyManual" xml:space="preserve"><value>Secret Key (manuel giriş için):</value></data>
+  <data name="ContinueVerifyCode" xml:space="preserve"><value>Devam Et → Kod Doğrula</value></data>
+
+  <!-- PROFILE/VERIFY TOTP -->
+  <data name="TotpVerifyTitle" xml:space="preserve"><value>TOTP Doğrulama – Adım 2/3</value></data>
+  <data name="ScanQr" xml:space="preserve"><value>QR Tara</value></data>
+  <data name="VerifyCode" xml:space="preserve"><value>Kod Doğrula</value></data>
+  <data name="BackupCodes" xml:space="preserve"><value>Yedek Kodlar</value></data>
+  <data name="EnterTotpCode" xml:space="preserve"><value>TOTP Kodunu Gir</value></data>
+  <data name="TotpInstruction" xml:space="preserve"><value>Telefonundaki Authenticator uygulamasında üretilen 6 haneli kodu buraya gir.</value></data>
+  <data name="CodeRefreshCountdown" xml:space="preserve"><value>Kod</value></data>
+  <data name="Seconds" xml:space="preserve"><value>saniye içinde yenilenecek</value></data>
+  <data name="VerifyAndContinue" xml:space="preserve"><value>Doğrula ve Devam Et</value></data>
+  <data name="CantAccessPhone" xml:space="preserve"><value>Telefonuna erişemiyor musun?</value></data>
+  <data name="UseBackupCode" xml:space="preserve"><value>Yedek kodlarından birini kullanabilirsin.</value></data>
+  <data name="RemainingCodes" xml:space="preserve"><value>Kalan kod sayısı</value></data>
+
+  <!-- PROFILE/RECOVERY CODES -->
+  <data name="RecoveryCodesTitle" xml:space="preserve"><value>Recovery Kodlarım</value></data>
+  <data name="RecoveryCodesHeader" xml:space="preserve"><value>Recovery Kodlar</value></data>
+  <data name="RecoveryCodesDescription1" xml:space="preserve"><value>Telefonuna erişemezsen giriş için bu kodlardan birini kullanabilirsin.</value></data>
+  <data name="RecoveryCodesDescription2" xml:space="preserve"><value>Her kod sadece bir kez kullanılabilir.</value></data>
+  <data name="CodeListTitle" xml:space="preserve"><value>Kod Listesi</value></data>
+  <data name="CopyAll" xml:space="preserve"><value>Tümünü Kopyala</value></data>
+  <data name="DownloadTxt" xml:space="preserve"><value>İndir (.txt)</value></data>
+  <data name="NoRecoveryCodesWarning" xml:space="preserve"><value>Henüz recovery kodunuz yok. Yeni set oluşturabilirsiniz.</value></data>
+  <data name="ConfirmGenerateNewCodes" xml:space="preserve"><value>Yeni kod üretirseniz mevcutların hepsi iptal olur. Emin misiniz?</value></data>
+  <data name="GenerateNewCodes" xml:space="preserve"><value>Yeni Kod Üret</value></data>
+  <data name="CodeCopied" xml:space="preserve"><value>Kod kopyalandı</value></data>
+  <data name="AllCodesCopied" xml:space="preserve"><value>Tüm kodlar kopyalandı!</value></data>
+
+  <!-- PROFILE/SESSIONS -->
+  <data name="ActiveSessionsTitle" xml:space="preserve"><value>Aktif Oturumlar</value></data>
+  <data name="SessionId" xml:space="preserve"><value>Oturum ID</value></data>
+  <data name="StartTime" xml:space="preserve"><value>Başlangıç</value></data>
+  <data name="Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="Closed" xml:space="preserve"><value>Kapalı</value></data>
+  <data name="EndSession" xml:space="preserve"><value>Sonlandır</value></data>
+  <data name="LogoutAllDevices" xml:space="preserve"><value>Tüm Cihazlardan Çıkış Yap</value></data>
+
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+
+  <!-- GENEL -->
+  <data name="BackToHome"><value>Ana sayfaya dön</value></data>
+  <data name="Edit"><value>Düzenle</value></data>
+  <data name="Close"><value>Kapat</value></data>
+
+  <!-- ACCESS DENIED -->
+  <data name="AccessDeniedTitle"><value>Erişim Reddedildi</value></data>
+  <data name="AccessDeniedHeader"><value>Erişim Yetkiniz Yok</value></data>
+  <data name="AccessDeniedMessage"><value>Bu sayfaya erişim için gerekli yetkilere sahip değilsiniz.</value></data>
+  <data name="GoHome"><value>Ana Sayfaya Dön</value></data>
+
+  <!-- ENABLE 2FA -->
+  <data name="Enable2FATitle"><value>İki Aşamalı Doğrulama – Kurulum</value></data>
+  <data name="Enable2FAHeader"><value>İki Aşamalı Doğrulama Kurulumu</value></data>
+  <data name="Enable2FAInstructions"><value>QR kodu telefonundaki Google Authenticator veya benzeri uygulama ile tara. Tarayamıyorsan manuel olarak secret key’i girebilirsin.</value></data>
+  <data name="SecretKey"><value>Secret Key</value></data>
+  <data name="Copy"><value>Kopyala</value></data>
+  <data name="RecoveryCodes"><value>Recovery Kodların</value></data>
+  <data name="RecoveryCodeNote"><value>Bu kodları güvenli bir yerde sakla. Telefonunu kaybedersen giriş için bu kodları kullanabilirsin. Her kod sadece bir kez kullanılabilir.</value></data>
+  <data name="NextStep"><value>Sonraki Adım: Kod Doğrulama</value></data>
+
+  <!-- FORGOT PASSWORD -->
+  <data name="ForgotPasswordTitle"><value>Şifremi Unuttum</value></data>
+  <data name="EnterRegisteredEmail"><value>Kayıtlı Email Adresiniz</value></data>
+  <data name="InvalidEmail"><value>Geçerli bir email giriniz.</value></data>
+  <data name="EmailNotRegistered"><value>Bu Email adresi sisteme kayıtlı değil!</value></data>
+  <data name="ResetLink"><value>Şifreyi Sıfırla</value></data>
+
+  <!--RESET PASSWORD -->
+  <data name="ResetPasswordTitle"><value>Şifre Sıfırlama</value></data>
+  <data name="ResetPasswordHeader"><value>Şifreyi Sıfırla</value></data>
+  <data name="ConfirmNewPassword"><value>Yeni Şifre (Tekrar)</value></data>
+  <data name="ResetPasswordButton"><value>Şifreyi Sıfırla</value></data>
+  <data name="RuleMinLength"><value>En az 8 karakter</value></data>
+  <data name="RuleUppercase"><value>En az 1 büyük harf</value></data>
+  <data name="RuleLowercase"><value>En az 1 küçük harf</value></data>
+  <data name="RuleDigit"><value>En az 1 rakam</value></data>
+  <data name="RuleSpecialChar"><value>En az 1 özel karakter (!@#$%^&amp;*().)</value></data>
+  <data name="PasswordsMatch"><value>Şifreler eşleşiyor</value></data>
+  <data name="PasswordsDontMatch"><value>Şifreler eşleşmiyor</value></data>
+  <data name="CapsLockOn"><value>Caps Lock açık.</value></data>
+
+  <!--VERIFY 2FA -->
+  <data name="TwoFactorVerificationTitle"><value>İki Aşamalı Doğrulama</value></data>
+  <data name="TwoFactorVerificationHeader"><value>2FA Doğrulama</value></data>
+  <data name="CodeSentTo"><value>Kod</value></data>
+  <data name="VerificationCodeLabel"><value>Doğrulama Kodu</value></data>
+  <data name="EnterSixDigitCode"><value>6 haneli kodu giriniz.</value></data>
+  <data name="CompleteLogin"><value>Girişi Tamamla</value></data>
+  <data name="ResendCode"><value>Kodu Yeniden Gönder</value></data>
+  <data name="CodeValidFor"><value>Kodun geçerlilik süresi:</value></data>
+  <data name="CodeExpired"><value>Kodun süresi doldu. Lütfen yeniden gönderin.</value></data>
+  <data name="Minutes"><value>dk</value></data>
+
+  <!--VERIFY TOTP -->
+  <data name="TotpVerificationTitle"><value>TOTP Doğrulama</value></data>
+  <data name="TotpVerificationHeader"><value>TOTP Doğrulama</value></data>
+  <data name="EnterAuthenticatorCode"><value>Authenticator uygulamasındaki 6 haneli kodu giriniz</value></data>
+  <data name="Verify"><value>Doğrula</value></data>
+  <data name="RecoveryCode"><value>Recovery Kodu</value></data>
+  <data name="RecoveryCodePlaceholder"><value>xxxx-xxxx veya XXXXXXXXX</value></data>
+  <data name="RemainingRecoveryCodes"><value>Kalan recovery kod sayısı</value></data>
+  <data name="CodeExpiresIn"><value>Kodun süresi:</value></data>
+  <data name="DidntGetCode"><value>Kod gelmedi mi?</value></data>
+  <data name="TryAgain"><value>Yeniden dene</value></data>
+  <data name="EnterSixDigitOrRecovery"><value>Lütfen 6 haneli kod veya recovery kodu giriniz.</value></data>
+  <data name="Expired"><value>Süresi Doldu</value></data>
+
+  <!-- PROFILE -->
+  <data name="UpdateProfile"><value>Profili Güncelle</value></data>
+  <data name="Enable2FA"><value>İki Aşamalı Doğrulamayı Etkinleştir</value></data>
+  <data name="Disable2FA"><value>İki Aşamalı Doğrulamayı Devre Dışı Bırak</value></data>
+  <data name="UploadProfileImage"><value>Profil Fotoğrafı Yükle</value></data>
+  <data name="RemoveProfileImage"><value>Profil Fotoğrafını Kaldır</value></data>
+
+  <!-- TABLE / DATATABLE TEXTS -->
+  <data name="ShowEntries"><value>Göster</value></data>
+
+  <!-- AdminPage.cshtml -->
+  <data name="AdminPanelTitle"><value>Yönetici Paneli</value></data>
+  <data name="WelcomeAdmin"><value>Admin Paneline Hoş Geldin, {0}!</value></data>
+  <data name="AdminOnlyPageNotice"><value>Bu sayfayı sadece <strong>Admin</strong> rolündeki kullanıcılar görebilir.</value></data>
+
+  <!-- Index.cshtml -->
+  <data name="HomeTitle"><value>Ana Sayfa</value></data>
+  <data name="WelcomeTitle"><value>Hoşgeldiniz!</value></data>
+  <data name="LoginRegisterPrompt"><value>Giriş ve kayıt işlemleri için butona tıklayın.</value></data>
+  <data name="LoginRegisterButton"><value>Giriş / Kayıt Ol</value></data>
+
+  <!-- SecretPage.cshtml -->
+  <data name="SecretPageTitle"><value>Gizli Sayfa</value></data>
+  <data name="HelloUser"><value>Merhaba {0} 🎉</value></data>
+  <data name="SecretAccessNotice"><value>Bu sayfaya sadece aktif oturumu olan kullanıcılar erişebilir.</value></data>
+  <data name="ActiveSessionId"><value>Aktif Oturum ID</value></data>
+
+  <!-- Privacy.cshtml -->
+  <data name="PrivacyPolicyTitle"><value>Gizlilik Politikası</value></data>
+  <data name="PrivacyPolicyDescription"><value>Bu sayfa, sitenizin gizlilik politikasını açıklamak için kullanılır.</value></data>
+
+  <data name="EmailConfirmSubject" xml:space="preserve"><value>MvcAuthApp - Email Doğrulama</value></data>
+  <data name="EmailConfirmBody" xml:space="preserve"><value>Merhaba {0},<br/>Hesabınızı aktifleştirmek için <a href='{1}'>buraya tıklayın</a>.<br/>Bu bağlantı {2} tarihine kadar geçerlidir.</value></data>
+
+  <data name="PasswordResetSubject" xml:space="preserve"><value>MvcAuthApp - Şifre Sıfırlama Talebi</value></data>
+  <data name="PasswordResetBody" xml:space="preserve"><value>Merhaba {0},<br/>Şifrenizi sıfırlamak için aşağıdaki bağlantıya tıklayın:<br/><a href="{1}">Şifreyi Sıfırla</a><br/>Bu bağlantı {2} tarihine kadar geçerlidir.</value></data>
+
+  <data name="TwoFactorSubject" xml:space="preserve"><value>MvcAuthApp - Giriş Doğrulama Kodu (2FA)</value></data>
+  <data name="TwoFactorBody" xml:space="preserve"><value>Merhaba {0},<br/>Girişinizi tamamlamak için doğrulama kodunuz:<br/><b>{1}</b><br/><small>Bu kod 5 dakika boyunca geçerlidir.</small></value></data>
+
+  <data name="TwoFactorResendSubject" xml:space="preserve"><value>MvcAuthApp - Yeni Doğrulama Kodu</value></data>
+  <data name="TwoFactorResendBody" xml:space="preserve"><value>Merhaba {0},<br/>Yeni doğrulama kodunuz:<br/><b>{1}</b><br/><small>Bu kod 5 dakika boyunca geçerlidir.</small></value></data>
+
+  <data name="PasswordRules" xml:space="preserve"><value>Şifre en az 8 karakter uzunluğunda olmalı, büyük/küçük harf, rakam ve özel karakter içermelidir.</value></data>
+  <data name="SamePasswordNotAllowed" xml:space="preserve"><value>Yeni şifre mevcut veya son 5 şifrenizden biriyle aynı olamaz.</value></data>
+  <data name="ResetPassword" xml:space="preserve"><value>Şifreyi Sıfırla</value></data>
+  <data name="PasswordHistoryWarning" xml:space="preserve"><value>Güvenliğiniz için son 5 şifreniz tekrar kullanılamaz.</value></data>
+  <data name="ViewOrRefreshRecoveryCodes" xml:space="preserve"><value>Kurtarma Kodlarını Gör / Yenile</value></data>
+
+  <data name="CurrentPasswordPlaceholder" xml:space="preserve"><value>Mevcut şifrenizi girin</value></data>
+  <data name="NewPasswordPlaceholder" xml:space="preserve"><value>Yeni şifrenizi girin</value> </data>
+  <data name="ConfirmPasswordPlaceholder" xml:space="preserve"><value>Yeni şifrenizi tekrar girin</value></data>
+
+  <!--impossible travel-->
+
+  <data name="RiskHighBlockMessage" xml:space="preserve"><value>Şüpheli giriş tespit edildi. Güvenlik nedeniyle giriş engellendi.</value></data>
+  <data name="RiskMfaRequiredMessage" xml:space="preserve"><value>Güvenlik nedeniyle ek doğrulama gereklidir. Lütfen 2FA kodunu girin.</value></data>
+  <data name="ImpossibleTravelDetected" xml:space="preserve"><value>Kısa sürede farklı konumlardan oturum açma denemesi tespit edildi.</value></data>
+  <data name="NewCountryDetected" xml:space="preserve"><value>Yeni bir ülkeden giriş yapıyorsunuz. Güvenlik doğrulaması gereklidir.</value></data>
+  <data name="NewDeviceDetected" xml:space="preserve"><value>Yeni bir cihazdan giriş yapıyorsunuz. Lütfen kimliğinizi doğrulayın.</value></data>
+  <data name="RiskScoreTooHighMessage" xml:space="preserve"><value>Bu giriş, yüksek risk nedeniyle engellendi.</value></data>
+ 
+</root>

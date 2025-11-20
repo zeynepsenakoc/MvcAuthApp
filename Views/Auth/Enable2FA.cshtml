@@ -1,0 +1,78 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["TwoFactorSetupTitle"];
+    var otpauthUrl = ViewBag.otpauthUrl as string;
+    var secret = ViewBag.Secret as string;
+    var recoveryCodes = ViewBag.RecoveryCodes as List<string>;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <partial name="_Alerts" />
+
+                    <!-- Başlık -->
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-lock text-primary" style="font-size:3rem;"></i>
+                        <h3 class="fw-bold mt-2">@T["TwoFactorSetupHeader"]</h3>
+                        <p class="text-muted">
+                            @T["TwoFactorSetupInstruction"]
+                        </p>
+                    </div>
+
+                    <!-- QR Kod -->
+                    <div class="text-center mb-3">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=@otpauthUrl"
+                             alt="@T["QRCodeAlt"]" class="img-fluid border rounded p-2" />
+                    </div>
+
+                    <!-- Secret Key -->
+                    <div class="alert alert-light text-center">
+                        <strong>@T["SecretKeyLabel"]</strong> <code>@secret</code>
+                        <button class="btn btn-sm btn-outline-secondary ms-2" onclick="copySecret('@secret')">
+                            <i class="bi bi-clipboard"></i> @T["Copy"]
+                        </button>
+                    </div>
+
+                    <!-- Recovery Codes -->
+                    @if (recoveryCodes != null && recoveryCodes.Any())
+                    {
+                        <div class="alert alert-warning mt-4">
+                            <h5 class="fw-bold"><i class="bi bi-key me-2"></i> @T["RecoveryCodesHeader"]</h5>
+                            <p class="small text-muted mb-2">
+                                @T["RecoveryCodesDescription"]
+                            </p>
+                            <ul class="list-group">
+                                @foreach (var code in recoveryCodes)
+                                {
+                                    <li class="list-group-item text-monospace text-center">@code</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <!-- Sonraki Adım -->
+                    <div class="mt-4 text-center">
+                        <a asp-controller="Auth" asp-action="VerifyTotp" class="btn btn-success w-100 fw-bold">
+                            <i class="bi bi-arrow-right-circle me-2"></i> @T["NextStepVerifyCode"]
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function copySecret(secret) {
+            navigator.clipboard.writeText(secret);
+            alert("@T["SecretCopiedAlert"]" + ": " + secret);
+        }
+    </script>
+}

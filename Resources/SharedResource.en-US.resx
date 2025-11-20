@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- Navigation -->
+    <data name="Home" xml:space="preserve"><value>Home</value></data>
+    <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
+    <data name="Admin" xml:space="preserve"><value>Admin</value></data>
+    <data name="Users" xml:space="preserve"><value>Users</value></data>
+    <data name="AuditLogs" xml:space="preserve"><value>Audit Logs</value></data>
+    <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+    <data name="Language" xml:space="preserve"><value>Language</value></data>
+    <data name="Profile" xml:space="preserve"><value>Profile</value></data>
+    <data name="MySessions" xml:space="preserve"><value>My Sessions</value></data>
+    <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+    <data name="LoginRegister" xml:space="preserve"><value>Login / Register</value></data>
+    <data name="Hello" xml:space="preserve"><value>Hello</value></data>
+    <data name="Culture" xml:space="preserve"><value>Culture</value></data>
+    <data name="FooterCopyright" xml:space="preserve"><value>© 2025 - MvcAuthApp</value></data>
+
+    <!-- Authentication -->
+    <data name="Login" xml:space="preserve"><value>Login</value></data>
+    <data name="Register" xml:space="preserve"><value>Register</value></data>
+    <data name="UsernameOrEmail" xml:space="preserve"><value>Username or Email</value></data>
+    <data name="Password" xml:space="preserve"><value>Password</value></data>
+    <data name="ConfirmPassword" xml:space="preserve"><value>Confirm Password</value></data>
+    <data name="RememberMe" xml:space="preserve"><value>Remember Me</value></data>
+    <data name="ForgotPassword" xml:space="preserve"><value>Forgot Password</value></data>
+    <data name="Email" xml:space="preserve"><value>Email</value></data>
+    <data name="SendResetLink" xml:space="preserve"><value>Send Reset Link</value></data>
+    <data name="BackToLogin" xml:space="preserve"><value>Back to Login</value></data>
+
+    <!-- Auth Messages -->
+    <data name="LoginSuccess" xml:space="preserve"><value>Login successful!</value></data>
+    <data name="InvalidCredentials" xml:space="preserve"><value>Invalid username or password.</value></data>
+    <data name="AccountLocked" xml:space="preserve"><value>Your account is temporarily locked. Please try again later.</value></data>
+    <data name="EmailVerificationRequired" xml:space="preserve"><value>You need to verify your email address.</value></data>
+    <data name="PasswordResetSent" xml:space="preserve"><value>Password reset link has been sent to your email.</value></data>
+    <data name="RegistrationSuccess" xml:space="preserve"><value>Registration completed successfully! Please verify your email address.</value></data>
+    <data name="LogoutSuccess" xml:space="preserve"><value>Logout successful.</value></data>
+    <data name="UnexpectedError" xml:space="preserve"><value>An unexpected error occurred. Please try again.</value></data>
+
+    <!-- Profile -->
+    <data name="ProfileUpdated" xml:space="preserve"><value>Profile updated successfully.</value></data>
+    <data name="ProfileUpdateError" xml:space="preserve"><value>An error occurred while updating the profile.</value></data>
+    <data name="ChangePassword" xml:space="preserve"><value>Change Password</value></data>
+    <data name="CurrentPassword" xml:space="preserve"><value>Current Password</value></data>
+    <data name="NewPassword" xml:space="preserve"><value>New Password</value></data>
+    <data name="PasswordChangedSuccess" xml:space="preserve"><value>Password changed successfully.</value></data>
+    <data name="PasswordChangeFailed" xml:space="preserve"><value>Password change failed.</value></data>
+
+    <!-- Alerts & Notifications -->
+    <data name="Success" xml:space="preserve"><value>Operation successful.</value></data>
+    <data name="Error" xml:space="preserve"><value>An error occurred.</value></data>
+    <data name="Warning" xml:space="preserve"><value>Warning</value></data>
+    <data name="Info" xml:space="preserve"><value>Info</value></data>
+    <data name="SaveChanges" xml:space="preserve"><value>Save Changes</value></data>
+    <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+    <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+    <data name="ConfirmDelete" xml:space="preserve"><value>Are you sure you want to delete this record?</value></data>
+    <data name="DeletedSuccessfully" xml:space="preserve"><value>Record deleted successfully.</value></data>
+    <data name="ActionNotAllowed" xml:space="preserve"><value>You are not authorized to perform this action.</value></data>
+
+    <!-- Email & Verification -->
+    <data name="EmailVerificationSent" xml:space="preserve"><value>Verification email sent.</value></data>
+    <data name="EmailAlreadyVerified" xml:space="preserve"><value>Your email address is already verified.</value></data>
+    <data name="EmailVerified" xml:space="preserve"><value>Your email has been successfully verified.</value></data>
+    <data name="VerificationFailed" xml:space="preserve"><value>Email verification failed.</value></data>
+
+    <!-- General -->
+    <data name="Loading" xml:space="preserve"><value>Loading...</value></data>
+    <data name="NoData" xml:space="preserve"><value>No data available.</value></data>
+    <data name="GoBack" xml:space="preserve"><value>Go Back</value></data>
+    <data name="Next" xml:space="preserve"><value>Next</value></data>
+    <data name="Previous" xml:space="preserve"><value>Previous</value></data>
+    <data name="Search" xml:space="preserve"><value>Search</value></data>
+    <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+    <data name="Submit" xml:space="preserve"><value>Submit</value></data>
+
+    <!-- Dashboard -->
+    <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+    <data name="WelcomeBack" xml:space="preserve"><value>Welcome back!</value></data>
+    <data name="SystemOverview" xml:space="preserve"><value>System Overview</value></data>
+    <data name="ActiveUsers" xml:space="preserve"><value>Active Users</value></data>
+    <data name="RegisteredUsers" xml:space="preserve"><value>Registered Users</value></data>
+    <data name="NewRegistrations" xml:space="preserve"><value>New Registrations</value></data>
+    <data name="SystemHealth" xml:space="preserve"><value>System Health</value></data>
+    <data name="Uptime" xml:space="preserve"><value>Uptime</value></data>
+    <data name="ViewDetails" xml:space="preserve"><value>View Details</value></data>
+
+    <!-- Users -->
+    <data name="UserManagement" xml:space="preserve"><value>User Management</value></data>
+    <data name="UserList" xml:space="preserve"><value>User List</value></data>
+    <data name="AddUser" xml:space="preserve"><value>Add New User</value></data>
+    <data name="EditUser" xml:space="preserve"><value>Edit User</value></data>
+    <data name="DeleteUser" xml:space="preserve"><value>Delete User</value></data>
+    <data name="UserRole" xml:space="preserve"><value>User Role</value></data>
+    <data name="UserStatus" xml:space="preserve"><value>Status</value></data>
+    <data name="Active" xml:space="preserve"><value>Active</value></data>
+    <data name="Inactive" xml:space="preserve"><value>Inactive</value></data>
+    <data name="LastLogin" xml:space="preserve"><value>Last Login</value></data>
+    <data name="CreatedAt" xml:space="preserve"><value>Created At</value></data>
+    <data name="UpdatedAt" xml:space="preserve"><value>Updated At</value></data>
+    <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+    <data name="Username" xml:space="preserve"><value>Username</value></data>
+    <data name="EmailVerification" xml:space="preserve"><value>Email Verification</value></data>
+    <data name="Role" xml:space="preserve"><value>Role</value></data>
+    <data name="ActiveSessions" xml:space="preserve"><value>Active Sessions</value></data>
+    <data name="FailedAttempts" xml:space="preserve"><value>Failed Attempts</value></data>
+    <data name="Lockout" xml:space="preserve"><value>Lockout</value></data>
+
+    <!-- Audit Logs -->
+    <data name="AuditLogTitle" xml:space="preserve"><value>Audit Logs</value></data>
+    <data name="Timestamp" xml:space="preserve"><value>Timestamp</value></data>
+    <data name="Event" xml:space="preserve"><value>Event</value></data>
+    <data name="PerformedBy" xml:space="preserve"><value>Performed By</value></data>
+    <data name="IPAddress" xml:space="preserve"><value>IP Address</value></data>
+    <data name="Description" xml:space="preserve"><value>Description</value></data>
+
+    <!-- DataTables -->
+    <data name="SearchPlaceholder" xml:space="preserve"><value>Search in table...</value></data>
+    <data name="NoRecordsFound" xml:space="preserve"><value>No records found.</value></data>
+    <data name="ShowingEntries" xml:space="preserve"><value>Showing {1} - {2} of {0} entries</value></data>
+    <data name="Show" xml:space="preserve"><value>Show</value></data>
+    <data name="Entries" xml:space="preserve"><value>entries</value></data>
+    <data name="PreviousPage" xml:space="preserve"><value>Previous</value></data>
+    <data name="NextPage" xml:space="preserve"><value>Next</value></data>
+
+    <data name="DeleteUserTitle" xml:space="preserve"><value>Delete {0}?</value></data>
+    <data name="DeleteConfirmButton" xml:space="preserve"><value>Yes, delete</value></data>
+    <data name="CancelButton" xml:space="preserve"><value>Cancel</value></data>
+    <data name="UnlockUserTitle" xml:space="preserve"><value>Unlock {0}?</value></data>
+    <data name="UnlockConfirmButton" xml:space="preserve"><value>Yes, unlock</value></data>
+    <data name="ConfirmEmailTitle" xml:space="preserve"><value>Verify email for {0}?</value></data>
+    <data name="ConfirmEmailButton" xml:space="preserve"><value>Yes, verify</value></data>
+    <data name="SuccessTitle" xml:space="preserve"><value>Success</value></data>
+    <data name="ErrorTitle" xml:space="preserve"><value>Error</value></data>
+    <data name="InfoTitle" xml:space="preserve"><value>Information</value></data>
+    <data name="WarningTitle" xml:space="preserve"><value>Warning</value></data>
+
+    <data name="Verified" xml:space="preserve"><value>Verified</value></data>
+    <data name="Pending" xml:space="preserve"><value>Pending</value></data>
+    <data name="Locked" xml:space="preserve"><value>Locked</value></data>
+    <data name="Open" xml:space="preserve"><value>Open</value></data>
+    <data name="Unlock" xml:space="preserve"><value>Unlock</value></data>
+    <data name="ConfirmEmail" xml:space="preserve"><value>Confirm Email</value></data>
+
+    <data name="InvalidRole" xml:space="preserve"><value>Invalid role.</value></data>
+    <data name="UserNotFound" xml:space="preserve"><value>User not found.</value></data>
+    <data name="RoleAlreadySelected" xml:space="preserve"><value>Role already selected.</value></data>
+    <data name="InvalidRequest" xml:space="preserve"><value>Invalid request.</value></data>
+    <data name="UserUnlocked" xml:space="preserve"><value>Lock has been removed for {0}.</value></data>
+    <data name="UserAlreadyUnlocked" xml:space="preserve"><value>{0} is already unlocked.</value></data>
+    <data name="UserDeleted" xml:space="preserve"><value>User {0} has been deleted.</value></data>
+    <data name="UserAlreadyVerified" xml:space="preserve"><value>{0} is already verified.</value></data>
+    <data name="EmailConfirmed" xml:space="preserve"><value>Email confirmed for {0}.</value></data>
+    <data name="EmailConfirmationFailed" xml:space="preserve"><value>Email confirmation failed for {0}.</value></data>
+    <data name="User" xml:space="preserve"><value>User</value></data>
+
+    <!-- Audit Logs -->
+    <data name="AuditLogsTitle" xml:space="preserve"><value>Audit Logs</value></data>
+    <data name="Action" xml:space="preserve"><value>Action</value></data>
+    <data name="TargetUserId" xml:space="preserve"><value>Target User ID</value></data>
+    <data name="TargetUsername" xml:space="preserve"><value>Target Username</value></data>
+    <data name="Date" xml:space="preserve"><value>Date</value></data>
+    <data name="DeletedUser" xml:space="preserve"><value>User deleted</value></data>
+    <data name="RoleChanged" xml:space="preserve"><value>Role changed</value></data>
+    <data name="Unlocked" xml:space="preserve"><value>Unlocked</value></data>
+
+    <!-- PROFILE/INDEX -->
+    <data name="ProfileTitle" xml:space="preserve"><value>My Profile</value></data>
+    <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+    <data name="EmailConfirmation" xml:space="preserve"><value>Email Confirmation</value></data>
+    <data name="TwoFactorAuth" xml:space="preserve"><value>Two-Factor Authentication</value></data>
+    <data name="Enabled" xml:space="preserve"><value>Enabled</value></data>
+    <data name="Disabled" xml:space="preserve"><value>Disabled</value></data>
+    <data name="ViewRecoveryCodes" xml:space="preserve"><value>View / Regenerate Recovery Codes</value></data>
+    <data name="EditProfile" xml:space="preserve"><value>Edit Profile</value></data>
+
+    <!-- PROFILE/EDIT -->
+    <data name="EditProfileTitle" xml:space="preserve"><value>Edit Profile</value></data>
+    <data name="DisplayName" xml:space="preserve"><value>Display Name</value></data>
+    <data name="DisplayNamePlaceholder" xml:space="preserve"><value>Your name or nickname</value></data>
+    <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+    <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+    <data name="Locale" xml:space="preserve"><value>Language</value></data>
+    <data name="Save" xml:space="preserve"><value>Save</value></data>
+
+    <!-- PROFILE/ENABLE TOTP -->
+    <data name="TotpSetupTitle" xml:space="preserve"><value>TOTP Setup</value></data>
+    <data name="TotpSetupDescription" xml:space="preserve">
+        <value>Open Google Authenticator or Authy, scan the QR code below. If that fails, enter the secret key manually.</value>
+    </data>
+    <data name="SecretKeyManual" xml:space="preserve"><value>Secret Key (for manual entry):</value></data>
+    <data name="ContinueVerifyCode" xml:space="preserve"><value>Continue → Verify Code</value></data>
+
+    <!-- PROFILE/VERIFY TOTP -->
+    <data name="TotpVerifyTitle" xml:space="preserve"><value>TOTP Verification – Step 2/3</value></data>
+    <data name="ScanQr" xml:space="preserve"><value>Scan QR</value></data>
+    <data name="VerifyCode" xml:space="preserve"><value>Verify Code</value></data>
+    <data name="BackupCodes" xml:space="preserve"><value>Backup Codes</value></data>
+    <data name="EnterTotpCode" xml:space="preserve"><value>Enter TOTP Code</value></data>
+    <data name="TotpInstruction" xml:space="preserve"><value>Enter the 6-digit code generated by your Authenticator app.</value></data>
+    <data name="CodeRefreshCountdown" xml:space="preserve"><value>Code refreshes in</value></data>
+    <data name="Seconds" xml:space="preserve"><value>seconds</value></data>
+    <data name="VerifyAndContinue" xml:space="preserve"><value>Verify and Continue</value></data>
+    <data name="CantAccessPhone" xml:space="preserve"><value>Can't access your phone?</value></data>
+    <data name="UseBackupCode" xml:space="preserve"><value>You can use one of your backup codes.</value></data>
+    <data name="RemainingCodes" xml:space="preserve"><value>Remaining codes</value></data>
+
+    <!-- PROFILE/RECOVERY CODES -->
+    <data name="RecoveryCodesTitle" xml:space="preserve"><value>My Recovery Codes</value></data>
+    <data name="RecoveryCodesHeader" xml:space="preserve"><value>Recovery Codes</value></data>
+    <data name="RecoveryCodesDescription1" xml:space="preserve"><value>If you lose access to your phone, use these codes to log in.</value></data>
+    <data name="RecoveryCodesDescription2" xml:space="preserve"><value>Each code can only be used once.</value></data>
+    <data name="CodeListTitle" xml:space="preserve"><value>Code List</value></data>
+    <data name="CopyAll" xml:space="preserve"><value>Copy All</value></data>
+    <data name="DownloadTxt" xml:space="preserve"><value>Download (.txt)</value></data>
+    <data name="NoRecoveryCodesWarning" xml:space="preserve"><value>You don't have any recovery codes yet. You can generate a new set.</value></data>
+    <data name="ConfirmGenerateNewCodes" xml:space="preserve"><value>Generating new codes will invalidate the current ones. Are you sure?</value></data>
+    <data name="GenerateNewCodes" xml:space="preserve"><value>Generate New Codes</value></data>
+    <data name="CodeCopied" xml:space="preserve"><value>Code copied</value></data>
+    <data name="AllCodesCopied" xml:space="preserve"><value>All codes copied!</value></data>
+
+    <!-- PROFILE/SESSIONS -->
+    <data name="ActiveSessionsTitle" xml:space="preserve"><value>Active Sessions</value></data>
+    <data name="SessionId" xml:space="preserve"><value>Session ID</value></data>
+    <data name="StartTime" xml:space="preserve"><value>Start Time</value></data>
+    <data name="Status" xml:space="preserve"><value>Status</value></data>
+    <data name="Closed" xml:space="preserve"><value>Closed</value></data>
+    <data name="EndSession" xml:space="preserve"><value>End Session</value></data>
+    <data name="LogoutAllDevices" xml:space="preserve"><value>Logout from All Devices</value></data>
+
+    <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+    <resheader name="version"><value>2.0</value></resheader>
+    <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, ...</value></resheader>
+    <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, ...</value></resheader>
+
+    <!-- GENERAL -->
+    <data name="BackToHome"><value>Return to homepage</value></data>
+    <data name="Edit"><value>Edit</value></data>
+    <data name="Close"><value>Close</value></data>
+
+    <!-- ACCESS DENIED -->
+    <data name="AccessDeniedTitle"><value>Access Denied</value></data>
+    <data name="AccessDeniedHeader"><value>You do not have permission</value></data>
+    <data name="AccessDeniedMessage"><value>You do not have the required privileges to access this page.</value></data>
+    <data name="GoHome"><value>Go to Home Page</value></data>
+
+    <!-- ENABLE 2FA -->
+    <data name="Enable2FATitle"><value>Two-Factor Authentication – Setup</value></data>
+    <data name="Enable2FAHeader"><value>Set up Two-Factor Authentication</value></data>
+    <data name="Enable2FAInstructions"><value>Scan the QR code below with your Google Authenticator or a similar app. If you cannot scan, you can enter the secret key manually.</value></data>
+    <data name="SecretKey"><value>Secret Key</value></data>
+    <data name="Copy"><value>Copy</value></data>
+    <data name="RecoveryCodes"><value>Your Recovery Codes</value></data>
+    <data name="RecoveryCodeNote"><value>Store these codes safely. You can use them to log in if you lose access to your phone. Each code can only be used once.</value></data>
+    <data name="NextStep"><value>Next Step: Verify Code</value></data>
+
+    <!-- FORGOT PASSWORD -->
+    <data name="ForgotPasswordTitle"><value>Forgot Password</value></data>
+    <data name="EnterRegisteredEmail"><value>Your registered email address</value></data>
+    <data name="InvalidEmail"><value>Please enter a valid email address.</value></data>
+    <data name="EmailNotRegistered"><value>This email address is not registered in the system!</value></data>
+    <data name="ResetLink"><value>Reset Password</value></data>
+
+    <!-- RESET PASSWORD -->
+    <data name="ResetPasswordTitle"><value>Password Reset</value></data>
+    <data name="ResetPasswordHeader"><value>Reset Your Password</value></data>
+    <data name="ConfirmNewPassword"><value>Confirm New Password</value></data>
+    <data name="ResetPasswordButton"><value>Reset Password</value></data>
+    <data name="RuleMinLength"><value>At least 8 characters</value></data>
+    <data name="RuleUppercase"><value>At least 1 uppercase letter</value></data>
+    <data name="RuleLowercase"><value>At least 1 lowercase letter</value></data>
+    <data name="RuleDigit"><value>At least 1 number</value></data>
+    <data name="RuleSpecialChar"><value>At least 1 special character (!@#$%^&amp;*().)</value></data>
+    <data name="PasswordsMatch"><value>Passwords match</value></data>
+    <data name="PasswordsDontMatch"><value>Passwords do not match</value></data>
+    <data name="CapsLockOn"><value>Caps Lock is on.</value></data>
+
+    <!-- VERIFY 2FA -->
+    <data name="TwoFactorVerificationTitle"><value>Two-Factor Authentication</value></data>
+    <data name="TwoFactorVerificationHeader"><value>2FA Verification</value></data>
+    <data name="CodeSentTo"><value>Code sent to</value></data>
+    <data name="VerificationCodeLabel"><value>Verification Code</value></data>
+    <data name="EnterSixDigitCode"><value>Enter the 6-digit code.</value></data>
+    <data name="CompleteLogin"><value>Complete Login</value></data>
+    <data name="ResendCode"><value>Resend Code</value></data>
+    <data name="CodeValidFor"><value>Code validity:</value></data>
+    <data name="CodeExpired"><value>The code has expired. Please resend.</value></data>
+    <data name="Minutes"><value>min</value></data>
+
+    <!-- VERIFY TOTP -->
+    <data name="TotpVerificationTitle"><value>TOTP Verification</value></data>
+    <data name="TotpVerificationHeader"><value>TOTP Verification</value></data>
+    <data name="EnterAuthenticatorCode"><value>Enter the 6-digit code from your Authenticator app</value></data>
+    <data name="Verify"><value>Verify</value></data>
+    <data name="RecoveryCode"><value>Recovery Code</value></data>
+    <data name="RecoveryCodePlaceholder"><value>xxxx-xxxx or XXXXXXXXX</value></data>
+    <data name="RemainingRecoveryCodes"><value>Remaining recovery codes</value></data>
+    <data name="CodeExpiresIn"><value>Code expires in:</value></data>
+    <data name="DidntGetCode"><value>Didn't get the code?</value></data>
+    <data name="TryAgain"><value>Try again</value></data>
+    <data name="EnterSixDigitOrRecovery"><value>Please enter the 6-digit code or a recovery code.</value></data>
+    <data name="Expired"><value>Expired</value></data>
+
+    <!-- PROFILE -->
+    <data name="UpdateProfile"><value>Update Profile</value></data>
+    <data name="Enable2FA"><value>Enable Two-Factor Authentication</value></data>
+    <data name="Disable2FA"><value>Disable Two-Factor Authentication</value></data>
+    <data name="UploadProfileImage"><value>Upload Profile Image</value></data>
+    <data name="RemoveProfileImage"><value>Remove Profile Image</value></data>
+
+    <!-- TABLE / DATATABLE TEXTS -->
+    <data name="ShowEntries"><value>Show</value></data>
+
+    <!-- AdminPage.cshtml -->
+    <data name="AdminPanelTitle"><value>Admin Panel</value></data>
+    <data name="WelcomeAdmin"><value>Welcome to the Admin Panel, {0}!</value></data>
+    <data name="AdminOnlyPageNotice"><value>This page is only accessible to users with the <strong>Admin</strong> role.</value></data>
+
+    <!-- Index.cshtml -->
+    <data name="HomeTitle"><value>Home Page</value></data>
+    <data name="WelcomeTitle"><value>Welcome!</value></data>
+    <data name="LoginRegisterPrompt"><value>Click the button below to log in or register.</value></data>
+    <data name="LoginRegisterButton"><value>Login / Register</value></data>
+
+    <!-- SecretPage.cshtml -->
+    <data name="SecretPageTitle"><value>Secret Page</value></data>
+    <data name="HelloUser"><value>Hello {0} 🎉</value></data>
+    <data name="SecretAccessNotice"><value>Only users with an active session can access this page.</value></data>
+    <data name="ActiveSessionId"><value>Active Session ID</value></data>
+
+    <!-- Privacy.cshtml -->
+    <data name="PrivacyPolicyTitle"><value>Privacy Policy</value></data>
+    <data name="PrivacyPolicyDescription"><value>This page is used to describe your site's privacy policy.</value></data>
+
+    <data name="EmailConfirmSubject" xml:space="preserve"><value>MvcAuthApp - Email Confirmation</value></data>
+    <data name="EmailConfirmBody" xml:space="preserve"><value>Hello {0},<br/>Please <a href='{1}'>click here</a> to activate your account.<br/>This link will remain valid until {2}.</value></data>
+
+    <data name="PasswordResetSubject" xml:space="preserve"><value>MvcAuthApp - Password Reset Request</value></data>
+    <data name="PasswordResetBody" xml:space="preserve"><value>Hello {0},<br/>Click the link below to reset your password:<br/><a href='{1}'>Reset Password</a><br/>This link will remain valid until {2}.</value></data>
+
+    <data name="TwoFactorSubject" xml:space="preserve"><value>MvcAuthApp - Login Verification Code (2FA)</value></data>
+    <data name="TwoFactorBody" xml:space="preserve"><value>Hello {0},<br/>Here is your verification code to complete login:<br/><b>{1}</b><br/><small>This code is valid for 5 minutes.</small></value></data>
+
+    <data name="TwoFactorResendSubject" xml:space="preserve"><value>MvcAuthApp - New Verification Code</value></data>
+    <data name="TwoFactorResendBody" xml:space="preserve"><value>Hello {0},<br/>Your new verification code is:<br/><b>{1}</b><br/><small>This code is valid for 5 minutes.</small></value></data>
+
+
+    <data name="PasswordUpdated" xml:space="preserve"><value>Your password has been successfully updated.</value></data>
+    <data name="PasswordRules" xml:space="preserve"><value>Password must be at least 8 characters long and include uppercase, lowercase, numbers, and special characters.</value></data>
+    <data name="SamePasswordNotAllowed" xml:space="preserve"><value>The new password cannot be the same as your current or previous 5 passwords.</value></data>
+    <data name="ResetPassword" xml:space="preserve"><value>Reset Password</value></data>
+    <data name="PasswordHistoryWarning" xml:space="preserve"><value>For your security, your last 5 passwords cannot be reused.</value></data>
+    <data name="ViewOrRefreshRecoveryCodes" xml:space="preserve"><value>View / Refresh Recovery Codes</value></data>
+
+    <data name="CurrentPasswordPlaceholder" xml:space="preserve"><value>Enter your current password</value></data>
+    <data name="NewPasswordPlaceholder" xml:space="preserve"><value>Enter your new password</value></data>
+    <data name="ConfirmPasswordPlaceholder" xml:space="preserve"><value>Confirm your new password</value></data>
+
+    <!-- impossible travel -->
+
+    <data name="RiskHighBlockMessage" xml:space="preserve"><value>Suspicious login detected. Access has been blocked for your security.</value></data>
+    <data name="RiskMfaRequiredMessage" xml:space="preserve"><value>Additional verification is required for your security. Please enter your 2FA code.</value></data>
+    <data name="ImpossibleTravelDetected" xml:space="preserve"><value>Impossible travel detected: login attempts from distant locations in a short time.</value></data>
+    <data name="NewCountryDetected" xml:space="preserve"><value>You are signing in from a new country. Additional verification is required.</value></data>
+    <data name="NewDeviceDetected" xml:space="preserve"><value>You are signing in from a new device. Please verify your identity.</value></data>
+    <data name="RiskScoreTooHighMessage" xml:space="preserve"><value>Your login attempt has been blocked due to a high risk score.</value></data>
+</root>

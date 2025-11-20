@@ -1,0 +1,197 @@
+/*  Aydınlık Tema */
+body.theme-light {
+  background-color: #ffffff;
+  color: #212529;
+}
+body.theme-light .navbar {
+  background-color: #f8f9fa !important;
+  color: #212529 !important;
+}
+body.theme-light .card,
+body.theme-light .table,
+body.theme-light .dropdown-menu,
+body.theme-light .modal-content,
+body.theme-light .form-control,
+body.theme-light .form-select {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  border: 1px solid #dee2e6 !important;
+}
+body.theme-light .table thead th {
+  background-color: #f1f3f5 !important;
+  color: #212529 !important;
+}
+body.theme-light .form-control::placeholder {
+  color: #6c757d !important;
+}
+body.theme-light a, body.theme-light .nav-link {
+  color: #0d6efd !important;
+}
+
+/* 🌙 Karanlık Tema */
+body.theme-dark {
+  background-color: #121212 !important;
+  color: #e9ecef !important;
+}
+body.theme-dark .navbar {
+  background-color: #1c1c1c !important;
+  color: #e9ecef !important;
+}
+body.theme-dark .card,
+body.theme-dark .table,
+body.theme-dark .dropdown-menu,
+body.theme-dark .modal-content,
+body.theme-dark .form-control,
+body.theme-dark .form-select {
+  background-color: #1e1e1e !important;
+  color: #e9ecef !important;
+  border: 1px solid #343a40 !important;
+}
+body.theme-dark .table thead th {
+  background-color: #2a2a2a !important;
+  color: #f8f9fa !important;
+}
+body.theme-dark .form-control::placeholder {
+  color: #aaa !important;
+}
+body.theme-dark .btn {
+  border-color: #666 !important;
+}
+body.theme-dark .btn-primary {
+  background-color: #3a86ff !important;
+  border-color: #3a86ff !important;
+}
+body.theme-dark .btn-danger {
+  background-color: #e63946 !important;
+  border-color: #e63946 !important;
+}
+body.theme-dark .btn-outline-light {
+  color: #f0f0f0 !important;
+  border-color: #f0f0f0 !important;
+}
+body.theme-dark a, body.theme-dark .nav-link {
+  color: #66b2ff !important;
+}
+body.theme-dark a:hover {
+  color: #ffb703 !important;
+}
+
+/*  Footer düzeni */
+footer {
+  position: relative !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  margin-top: 2rem !important;
+  text-align: center;
+}
+footer a {
+  pointer-events: auto !important;
+  text-decoration: none;
+}
+footer.bg-dark a {
+  color: #66b2ff !important;
+}
+footer.bg-dark a:hover {
+  color: #ffb703 !important;
+}
+
+/* Kart ve Butonlar */
+.card, button, .btn, form {
+  position: relative !important;
+  z-index: 100 !important;
+}
+
+/* Mobil görünüm */
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 4rem !important;
+  }
+}
+
+/*  Hover efektleri */
+button:hover, .btn:hover {
+  transform: translateY(-1px);
+  transition: all 0.15s ease;
+}
+
+/* ==== Avatar Hover Glow (Light/Dark uyumlu) ==== */
+.avatar-img {
+  transition: box-shadow 0.25s ease, transform 0.2s ease, outline-color 0.2s ease;
+}
+
+body.theme-light .avatar-img:hover {
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15), 0 6px 14px rgba(0,0,0,0.12);
+  transform: translateY(-1px);
+}
+
+body.theme-dark .avatar-img:hover {
+  box-shadow: 0 0 0 3px rgba(102, 178, 255, 0.22), 0 6px 14px rgba(0,0,0,0.35);
+  transform: translateY(-1px);
+}
+
+/* Klavye erişilebilirliği (tab ile) */
+.avatar-img:focus {
+  outline: 3px solid rgba(13,110,253,0.35);
+  outline-offset: 2px;
+}
+
+/* ==== Sticky Navbar + Blur/Gölge ==== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* modal altı, içerik üstü */
+  transition: box-shadow 0.2s ease, background-color 0.2s ease, backdrop-filter 0.2s ease;
+}
+
+/* Scroll sonrası eklenecek sınıf */
+.navbar.nav-scrolled {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  backdrop-filter: saturate(160%) blur(8px);
+}
+
+/* Tema uyumlu yarı saydam arka planlar */
+body.theme-light .navbar.nav-scrolled {
+  background-color: rgba(248, 249, 250, 0.8); /* bootstrap light bg'nin yarı saydamı */
+}
+
+body.theme-dark .navbar.nav-scrolled {
+  background-color: rgba(28, 28, 28, 0.8);
+}
+
+/* ==== Footer Link Hover Parlaması ==== */
+footer a {
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+body.theme-light footer a:hover {
+  color: #0d6efd !important; /* bootstrap primary */
+  text-shadow: 0 0 12px rgba(13,110,253,0.35);
+}
+
+body.theme-dark footer a:hover {
+  color: #66b2ff !important;
+  text-shadow: 0 0 12px rgba(102,178,255,0.45);
+}
+
+/* RTL (Arapça) Desteği */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .navbar-nav {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .table {
+  direction: rtl;
+}
+
+[dir="rtl"] .form-select,
+[dir="rtl"] .form-control {
+  text-align: right;
+}
+
+[dir="rtl"] .btn {
+  float: right;
+}

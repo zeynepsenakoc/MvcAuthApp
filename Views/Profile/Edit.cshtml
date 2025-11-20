@@ -1,0 +1,116 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+@model MvcAuthApp.Models.User
+
+@{
+    ViewData["Title"] = T["EditProfileTitle"];
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-4">
+
+                    <h4 class="mb-4 fw-bold text-center">
+                        <i class="bi bi-person-gear text-primary"></i> @T["EditProfileTitle"]
+                    </h4>
+
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Profil Fotoğrafı -->
+                        <div class="mb-4 text-center">
+                            <div class="position-relative d-inline-block">
+                                <img src="@(!string.IsNullOrEmpty(Model.ProfileImagePath) ? Model.ProfileImagePath : Url.Content("~/images/default-avatar.png"))"
+                                     alt="@T["ProfilePhoto"]"
+                                     id="profilePreview"
+                                     class="rounded-circle border border-3 border-secondary shadow-sm"
+                                     style="width:100px; height:100px; object-fit:cover;" />
+
+                                <label for="profileImage"
+                                       class="btn btn-sm btn-light border position-absolute bottom-0 end-0 translate-middle shadow-sm"
+                                       title="@T["UploadNewPhoto"]"
+                                       style="border-radius: 50%;">
+                                    <i class="bi bi-camera-fill text-primary"></i>
+                                </label>
+                            </div>
+
+                            <input type="file" id="profileImage" name="profileImage" class="d-none" accept="image/*" />
+                        </div>
+
+                        <!-- Görünen Ad -->
+                        <div class="mb-3">
+                            <label asp-for="DisplayName" class="form-label fw-semibold">@T["DisplayName"]</label>
+                            <input asp-for="DisplayName" class="form-control" placeholder="@T["DisplayNamePlaceholder"]" />
+                            <span asp-validation-for="DisplayName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Tema -->
+                        <div class="mb-3">
+                            <label asp-for="Theme" class="form-label fw-semibold">@T["Theme"]</label>
+                            <select asp-for="Theme" class="form-select">
+                                <option value="light" selected="@((Model.Theme ?? "").ToLower() == "light")">@T["ThemeLight"]</option>
+                                <option value="dark" selected="@((Model.Theme ?? "").ToLower() == "dark")">@T["ThemeDark"]</option>
+                            </select>
+                        </div>
+
+                        <!-- Dil -->
+                        <div class="mb-4">
+                            <label asp-for="Locale" class="form-label fw-semibold">@T["Language"]</label>
+                            <select asp-for="Locale" class="form-select" asp-items="ViewBag.Locales"></select>
+                        </div>
+
+                        <!-- Kaydet / İptal -->
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> @T["Cancel"]
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> @T["Save"]
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Fotoğraf önizleme
+        const input = document.getElementById("profileImage");
+        const preview = document.getElementById("profilePreview");
+
+        if (input && preview) {
+            input.addEventListener("change", (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => preview.src = ev.target.result;
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Tema değişikliğini localStorage'a anında yaz
+        const themeSelect = document.querySelector("select[name='Theme']");
+        if (themeSelect) {
+            themeSelect.addEventListener("change", () => {
+                localStorage.setItem("theme", themeSelect.value);
+            });
+        }
+
+        const form = document.querySelector("form");
+        form.addEventListener("submit", function() {
+            const preview = document.querySelector("img[alt='@T["ProfilePhoto"]']");
+            if (preview && preview.src.startsWith("data:image")) {
+                localStorage.setItem("newProfileImage", preview.src);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,16 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["AccessDeniedTitle"];
+}
+
+<div class="container mt-4">
+    <div class="alert alert-danger">
+        <h3>@T["AccessDeniedHeader"]</h3>
+        <p>@T["AccessDeniedMessage"]</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-2">
+            @T["BackToHome"]
+        </a>
+    </div>
+</div>

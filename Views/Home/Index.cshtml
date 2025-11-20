@@ -1,0 +1,17 @@
+﻿@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["HomeTitle"];
+}
+
+<div class="text-center">
+    <h1 class="display-4">@T["WelcomeTitle"]</h1>
+    <p>@T["LoginRegisterPrompt"]</p>
+
+    <form method="get" action="/Auth/LoginRegister">
+        <button type="submit" class="btn btn-primary px-4 py-2">
+            @T["LoginRegisterButton"]
+        </button>
+    </form>
+</div>

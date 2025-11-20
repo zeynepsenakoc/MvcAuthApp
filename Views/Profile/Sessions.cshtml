@@ -1,0 +1,54 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+
+@model IEnumerable<MvcAuthApp.Models.UserSession>
+
+@{
+    ViewData["Title"] = T["ActiveSessionsTitle"];
+}
+
+<h2>@T["ActiveSessionsTitle"]</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@T["SessionId"]</th>
+            <th>@T["StartTime"]</th>
+            <th>@T["Status"]</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.SessionId</td>
+            <td>@s.CreatedAt.ToLocalTime()</td>
+            <td>
+                @(s.IsActive ? T["Active"] : T["Closed"])
+            </td>
+            <td>
+                <form asp-action="EndSession" method="post" style="display:inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="sessionId" value="@s.Id" />
+                    <button type="submit" class="btn btn-sm btn-danger">
+                        @T["EndSession"]
+                    </button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<form asp-action="EndAllSessions" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-warning">
+        @T["LogoutAllDevices"]
+    </button>
+</form>

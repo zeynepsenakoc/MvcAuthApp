@@ -1,0 +1,116 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+@model List<MvcAuthApp.Models.AuditLog>
+@{
+    ViewData["Title"] = "Audit Log Kayıtları";
+}
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<div class="container mt-4">
+    <h3 class="mb-3 text-primary fw-bold">
+        <i class="bi bi-shield-lock"></i> @T["AuditLogsTitle"]
+    </h3>
+
+    <!-- 🔹 Filtreleme Formu -->
+    <form asp-action="Logs" method="get" class="row g-3 mb-4 shadow-sm p-3 rounded bg-light">
+        <div class="col-md-3">
+            <input type="text" name="search" class="form-control" placeholder="@T["SearchPlaceholder"]" value="@Context.Request.Query["search"]" />
+        </div>
+        <div class="col-md-2">
+            <input type="number" name="targetUserId" class="form-control" placeholder="UserId" value="@Context.Request.Query["targetUserId"]" />
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="startDate" class="form-control" value="@Context.Request.Query["startDate"]" />
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="endDate" class="form-control" value="@Context.Request.Query["endDate"]" />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search"></i> @T["Search"]
+            </button>
+        </div>
+    </form>
+
+    <!-- 🔹 Tablo -->
+    <div class="table-responsive shadow-sm rounded">
+        <table id="logsTable" class="table table-hover align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>#</th>
+                    <th>@T["Action"]</th>
+                    <th>@T["PerformedBy"]</th>
+                    <th>@T["TargetUserId"]</th>
+                    <th>@T["TargetUsername"]</th>
+                    <th>@T["Date"]</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var log in Model)
+            {
+                string badgeClass = "bg-secondary";
+                string icon = "bi-info-circle";
+                string actionText = log.Action;
+
+                // Çok dilli / eski log destekli kontrol
+                if (log.Action.Contains("Kullanıcı silindi") || log.Action.Contains(T["DeletedUser"])) 
+                { badgeClass = "bg-danger"; icon = "bi-trash"; actionText = T["DeletedUser"]; }
+
+                else if (log.Action.Contains("Rol değiştirildi") || log.Action.Contains(T["RoleChanged"])) 
+                { badgeClass = "bg-warning text-dark"; icon = "bi-person-gear"; actionText = T["RoleChanged"]; }
+
+                else if (log.Action.Contains("Kilit açıldı") || log.Action.Contains(T["Unlocked"])) 
+                { badgeClass = "bg-success"; icon = "bi-unlock"; actionText = T["Unlocked"]; }
+
+                else if (log.Action.Contains("Email doğrulandı") || log.Action.Contains(T["EmailVerified"])) 
+                { badgeClass = "bg-info text-dark"; icon = "bi-envelope-check"; actionText = T["EmailVerified"]; }
+
+                <tr>
+                    <td class="text-center fw-bold">@log.Id</td>
+                    <td>
+                        <span class="badge @badgeClass px-3 py-2">
+                            <i class="bi @icon me-1"></i> @actionText
+                        </span>
+                    </td>
+                    <td>@log.PerformedBy</td>
+                    <td class="text-center">@(log.TargetUserId?.ToString() ?? "-")</td>
+                    <td>@log.TargetUsername</td>
+                    <td class="text-muted">@log.Timestamp.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- DataTables -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#logsTable').DataTable({
+            pageLength: 10,
+            lengthMenu: [5, 10, 20, 50, 100],
+            order: [[5, "desc"]],
+            language: {
+                url: (function() {
+                    const culture = '@System.Threading.Thread.CurrentThread.CurrentUICulture.Name';
+                    const isTurkishFallback = culture === 'tr-TR' || culture === '' || culture === 'default';
+                    const map = {
+                        'en-US': 'en-GB.json',
+                        'fr-FR': 'fr-FR.json',
+                        'de-DE': 'de-DE.json',
+                        'ar-SA': 'ar.json'
+                    };
+                    const selected = isTurkishFallback ? 'tr.json' : (map[culture] || 'en-GB.json');
+                    return `https://cdn.datatables.net/plug-ins/1.13.8/i18n/${selected}`;
+                })()
+            }
+        });
+    });
+</script>

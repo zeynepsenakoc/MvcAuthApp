@@ -1,0 +1,166 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["TotpVerificationTitle"];
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <!-- Başlık -->
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-lock-fill text-success" style="font-size: 3rem;"></i>
+                        <h3 class="fw-bold mt-2">@T["TotpVerificationHeader"]</h3>
+                        <p class="text-muted mb-0">@T["EnterAuthenticatorCode"]</p>
+                    </div>
+
+                    <!-- Hata Mesajı -->
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger text-center">@TempData["Error"]</div>
+                    }
+
+                    <!-- OTP Form -->
+                    <form asp-action="VerifyTotp" method="post" id="otpForm" class="mt-3">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" id="deviceFingerprint" name="deviceFingerprint" value="" />
+                        <div class="d-flex justify-content-between mb-4">
+                            @for (int i = 0; i < 6; i++)
+                            {
+                                <input type="text"
+                                       maxlength="1"
+                                       class="form-control text-center fs-3 otp-input"
+                                       style="width: 48px; height: 58px; border-radius: 10px;"
+                                       inputmode="numeric"
+                                       pattern="[0-9]*" />
+                            }
+                        </div>
+
+                        <input type="hidden" id="otpCode" name="code" />
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                            <i class="bi bi-check-circle me-2"></i> @T["Verify"]
+                        </button>
+
+                        <!-- Recovery seçeneği -->
+                        <div class="mt-3 text-center">
+                            <a class="text-decoration-none small" data-bs-toggle="collapse" href="#recoveryCollapse">
+                                @T["CantAccessPhone"]
+                            </a>
+                        </div>
+                        <div class="collapse mt-3" id="recoveryCollapse">
+                            <div class="mb-3">
+                                <label class="form-label">@T["RecoveryCode"]</label>
+                                <input type="text" name="recoveryCode" class="form-control text-center"
+                                       placeholder="@T["RecoveryCodePlaceholder"]" />
+                                <small class="text-muted">
+                                    @T["RemainingRecoveryCodes"]: <strong>@(ViewBag.RecoveryLeft ?? 0)</strong>
+                                </small>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Sayaç -->
+                    <div class="mt-4 text-center">
+                        <p class="mb-1 text-muted">
+                            @T["CodeExpiresIn"] <span id="timer" class="fw-bold">30</span> @T["Seconds"]
+                        </p>
+                        <a href="@Url.Action("VerifyTotp", "Auth")" class="small">
+                            @T["DidntGetCode"] <u>@T["TryAgain"]</u>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const inputs = document.querySelectorAll(".otp-input");
+        const otpCode = document.getElementById("otpCode");
+        const form = document.getElementById("otpForm");
+
+        inputs.forEach((input, index) => {
+            input.addEventListener("input", () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                updateHiddenField();
+                if (otpCode.value.length === 6) {
+                    form.submit();
+                }
+            });
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Backspace" && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+
+            input.addEventListener("paste", (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData("text").trim();
+                if (/^\d{6}$/.test(pasted)) {
+                    [...pasted].forEach((digit, i) => {
+                        if (inputs[i]) inputs[i].value = digit;
+                    });
+                    updateHiddenField();
+                    form.submit();
+                }
+            });
+        });
+
+        function updateHiddenField() {
+            otpCode.value = Array.from(inputs).map(i => i.value).join("");
+        }
+
+        form.addEventListener("submit", (e) => {
+            updateHiddenField();
+            const recovery = document.querySelector("input[name='recoveryCode']").value.trim();
+            if (otpCode.value.length !== 6 && recovery === "") {
+                e.preventDefault();
+                alert("@T["EnterSixDigitOrRecovery"]");
+            }
+        });
+
+        let timeLeft = 30;
+        const timerEl = document.getElementById("timer");
+        const interval = setInterval(() => {
+            timeLeft--;
+            timerEl.textContent = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                timerEl.textContent = "@T["Expired"]";
+                timerEl.classList.add("text-danger", "fw-bold");
+            }
+        }, 1000);
+    </script>
+    </script>
+
+<!-- FINGERPRINTJS – TOTP SAYFASINDA DA ÇALIŞSIN -->
+
+<script src="https://cdn.jsdelivr.net/npm/@@fingerprintjs/fingerprintjs@3/dist/fp.min.js"></script>
+<script>
+    window.addEventListener("load", function () {
+        if (typeof FingerprintJS !== "undefined") {
+            FingerprintJS.load()
+                .then(fp => fp.get())
+                .then(result => {
+                    const visitorId = result.visitorId;
+                    const input = document.getElementById('deviceFingerprint');
+                    if (input) {
+                        input.value = visitorId;
+                        console.log("TOTP sayfası → FingerprintJS aktif, ID:", visitorId);
+                    }
+                })
+                .catch(() => {});
+        }
+    });
+</script>
+}

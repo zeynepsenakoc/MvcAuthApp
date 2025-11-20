@@ -1,0 +1,539 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@model MvcAuthApp.Models.AuthRegisterViewModel
+
+@{
+    ViewData["Title"] = T["LoginRegisterTitle"];
+    var activeTab = TempData["ActiveTab"]?.ToString() ?? "login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg rounded-3">
+                <div class="card-body p-4">
+                    
+                    <!-- Global TempData alertleri buradan gelecek -->
+                    <partial name="_Alerts" />
+
+                    <ul class="nav nav-tabs justify-content-center mb-4" id="authTabs">
+                        <li class="nav-item">
+                            <a class="nav-link @(activeTab == "login" ? "active" : "")" data-bs-toggle="tab" href="#loginTab">@T["Login"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(activeTab == "register" ? "active" : "")" data-bs-toggle="tab" href="#registerTab">@T["Register"]</a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Login -->
+                        <div class="tab-pane fade @(activeTab == "login" ? "show active" : "")" id="loginTab">
+                            <!-- AJAX error alanı -->
+                            <div class="alert-danger d-none" id="loginError"></div>
+
+                            <form asp-action="Login" method="post" novalidate id="loginForm">
+                                @Html.AntiForgeryToken()
+
+                                <div class="mb-3">
+                                    <label for="Username" class="form-label">@T["UsernameOrEmail"]</label>
+                                    <input type="text" class="form-control" name="Username" required />
+                                    <div class="invalid-feedback">@T["UsernameOrEmailRequired"]</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="Password" class="form-label">@T["Password"]</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" name="Password" id="loginPassword" required />
+                                        <button type="button" class="btn btn-outline-secondary" id="toggleLoginPassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">@T["PasswordRequired"]</div>
+                                    <small id="capsWarningLogin" class="text-danger d-none"></small>
+                                </div>
+
+                                <!-- 🔹 reCAPTCHA -->
+                                <div class="mb-3 text-center">
+                                    <div class="g-recaptcha" data-sitekey="@Configuration["GoogleReCaptcha:SiteKey"]"></div>
+                                </div>
+
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="RememberMe" name="RememberMe" />
+                                    <label class="form-check-label" for="RememberMe">@T["RememberMe"]</label>
+                                </div>
+                                <!-- FINGERPRINTJS GİZLİ INPUT (128-bit cihaz ID'si) -->
+                                <input type="hidden" id="deviceFingerprint" name="deviceFingerprint" value="" />
+
+                                <button type="submit" class="btn btn-success w-100">@T["Login"]</button>
+                            </form>
+                            <div class="text-center mt-3">
+                                <a asp-action="ForgotPassword" asp-controller="Auth">
+                                    <i class="bi bi-question-circle"></i> @T["ForgotPassword"]
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Register -->
+                        <div class="tab-pane fade @(activeTab == "register" ? "show active" : "")" id="registerTab">
+                            <!-- AJAX error alanı -->
+                            <div class="alert alert-danger d-none" id="registerError"></div>
+
+                            <form asp-action="Register" method="post" id="registerForm" novalidate>
+                                @Html.AntiForgeryToken()
+
+                                <div class="mb-3">
+                                    <label asp-for="Username" class="form-label">@T["Username"]</label>
+                                    <input asp-for="Username" class="form-control" id="regUsername" required />
+                                    <div class="invalid-feedback">@T["UsernameRequired"]</div>
+                                    <small id="usernameCheckMsg" class="form-text"></small>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Email" class="form-label">@T["Email"]</label>
+                                    <input asp-for="Email" type="email" class="form-control" id="regEmail" required />
+                                    <div class="invalid-feedback">@T["EmailInvalid"]</div>
+                                    <small id="emailCheckMsg" class="form-text"></small>
+                                </div>
+
+                                <div class="mb-3 position-relative">
+                                    <label asp-for="Password" class="form-label fw-semibold">
+                                        @T["Password"]
+                                        <i class="bi bi-info-circle text-muted ms-1" id="pwdInfoIcon"></i>
+                                        <div id="pwdInfoBox" class="password-rules shadow-sm">
+                                            <ul class="list-unstyled mb-0 small">
+                                                <li id="rule-length">@T["RuleMinLength"]</li>
+                                                <li id="rule-upper">@T["RuleUppercase"]</li>
+                                                <li id="rule-lower">@T["RuleLowercase"]</li>
+                                                <li id="rule-digit">@T["RuleDigit"]</li>
+                                                <li id="rule-special">@T["RuleSpecialChar"]</li>
+                                            </ul>
+                                        </div>
+                                    </label>
+                                    <div class="input-group">
+                                        <input asp-for="Password" type="password" class="form-control" id="regPassword" required />
+                                        <button type="button" class="btn btn-outline-secondary" id="toggleRegPassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <small id="capsWarningRegister" class="text-muted fst-italic d-none"></small>
+                                    <div class="progress mt-2" style="height:5px;">
+                                        <div id="pwdStrengthBar" class="progress-bar"></div>
+                                    </div>
+                                </div>
+
+                                <!-- 🔹 reCAPTCHA -->
+                                <div class="mb-3 text-center">
+                                    <div class="g-recaptcha" data-sitekey="@Configuration["GoogleReCaptcha:SiteKey"]"></div>
+                                </div>
+
+                                <button id="regSubmit" type="submit" class="btn btn-success w-100" disabled>@T["Register"]</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!-- 🔹 reCAPTCHA script -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+
+<script>
+(function () {
+    var pwdInput = document.getElementById("regPassword");
+    var emailInput = document.getElementById("regEmail");
+    var usernameInput = document.getElementById("regUsername");
+    var submitBtn = document.getElementById("regSubmit");
+
+    var usernameMsg = document.getElementById("usernameCheckMsg");
+    var emailMsg = document.getElementById("emailCheckMsg");
+    var bar     = document.getElementById("pwdStrengthBar");
+
+    let usernameOk = false, emailOk = false;
+
+    function debounce(func, delay) {
+        let timer;
+        return function(...args) {
+            clearTimeout(timer);
+            timer = setTimeout(() => func.apply(this, args), delay);
+        };
+    }
+
+    // Kullanıcı adı kontrolü
+    async function checkUsername() {
+        const val = usernameInput?.value?.trim() || "";
+        if (!val) { 
+            usernameMsg.textContent = ""; 
+            usernameOk = false; 
+            updateSubmit(); 
+            return; 
+        }
+
+        var regex = /^[a-zA-Z0-9._-]{3,20}$/;
+        if (!regex.test(val)) {
+            usernameMsg.textContent = "Geçersiz kullanıcı adı (3-20 karakter, harf/rakam/. _ -).";
+            usernameMsg.className = "form-text text-danger";
+            usernameOk = false;
+            updateSubmit();
+            return;
+        }
+
+        try {
+            const url = `${window.location.origin}/Auth/CheckUsername?username=${encodeURIComponent(val)}`;
+            const res = await fetch(url);
+            const data = await res.json();
+
+            if (data.available) {
+                usernameMsg.textContent = "";
+                usernameMsg.className = "form-text";
+                usernameOk = true;
+            } else {
+                usernameMsg.textContent = data.message || "Geçersiz kullanıcı adı.";
+                usernameMsg.className = "form-text text-danger";
+                usernameOk = false;
+            }
+           updateSubmit();
+        } catch (err) {
+            console.error("fetch error:", err)
+        }
+    }
+
+    // Email kontrolü
+    async function checkEmail() {
+        const val = emailInput.value.trim();
+        if (!val) { emailMsg.textContent = ""; emailOk = false; updateSubmit(); return; }
+
+        var formatOk = /^[^@@\s]+@@[^@@\s]+\.[a-zA-Z]{2,}$/.test(val);
+        if (!formatOk) {
+            emailMsg.textContent = "Geçerli bir email giriniz.";
+            emailMsg.className = "form-text text-danger";
+            emailOk = false;
+            updateSubmit();
+            return;
+        }
+
+        try {
+            const res = await fetch(`/Auth/CheckEmail?email=${encodeURIComponent(val)}`);
+            const data = await res.json();
+            if (data.available) {
+                emailMsg.textContent = "";
+                emailMsg.className = "form-text";
+                emailOk = true;
+            } else {
+                emailMsg.textContent = data.message;
+                emailMsg.className = "form-text text-danger";
+                emailOk = false;
+            }
+        } catch (err) {
+            console.error("fetch error:", err);
+        }
+        updateSubmit();
+    }
+
+    // Şifre gücü hesaplama
+    function validatePassword(p) {
+        var hasLen = p.length >= 8;
+        var hasUp  = /[A-Z]/.test(p);
+        var hasLo  = /[a-z]/.test(p);
+        var hasDi  = /[0-9]/.test(p);
+        var hasSp  = /[!@@#$%^&*().]/.test(p);
+
+        var userVal = usernameInput.value.trim().toLowerCase();
+        var emailVal = emailInput.value.trim().toLowerCase();
+        var passVal = p.toLowerCase();
+        var notContainsUserOrEmail = !(userVal && passVal.includes(userVal)) && !(emailVal && passVal.includes(emailVal));
+
+        setRule("rule-length", hasLen);
+        setRule("rule-upper", hasUp);
+        setRule("rule-lower", hasLo);
+        setRule("rule-digit", hasDi);
+        setRule("rule-special", hasSp);
+        setRule("rule-no-username-email", notContainsUserOrEmail);
+
+
+        var score = (hasLen?1:0)+(hasUp?1:0)+(hasLo?1:0)+(hasDi?1:0)+(hasSp?1:0);
+        var width = (score / 5) * 100;
+        bar.style.width = width + "%";
+
+        bar.className = "progress-bar";
+        if (score === 1) bar.style.backgroundColor = "#dc3545"; // kırmızı
+        else if (score === 2) bar.style.backgroundColor = "#ff7f50"; // turuncu
+        else if (score === 3) bar.style.backgroundColor = "#ffd700"; // sarı
+        else if (score === 4) bar.style.backgroundColor = "#90ee90"; // açık yeşil
+        else if (score === 5) bar.style.backgroundColor = "#006400"; // koyu yeşil
+
+        return score === 5;
+    }
+
+    function setRule(id, ok) {
+        var el = document.getElementById(id);
+        if (el) {
+            if (ok) el.classList.add("valid");
+            else el.classList.remove("valid");
+        }
+    } 
+
+    function updateSubmit() {
+        var pwdOk = validatePassword(pwdInput.value);
+        submitBtn.disabled = !(pwdOk && usernameOk && emailOk);
+    }
+
+    if (pwdInput) pwdInput.addEventListener("input", updateSubmit);
+    if (emailInput) emailInput.addEventListener("input", debounce(checkEmail, 400));
+    if (usernameInput) usernameInput.addEventListener("input", debounce(checkUsername, 400));
+
+    function togglePassword(inputId, buttonId) {
+        const input = document.getElementById(inputId);
+        const btn = document.getElementById(buttonId);
+        const icon = btn.querySelector("i");
+        btn.addEventListener("click", function () {
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            icon.classList.toggle("bi-eye");
+            icon.classList.toggle("bi-eye-slash");
+        });
+    }
+    togglePassword("loginPassword", "toggleLoginPassword");
+    togglePassword("regPassword", "toggleRegPassword");
+
+    function addCapsLockWarning(inputId, warningId) {
+        const input = document.getElementById(inputId);
+        const warning = document.getElementById(warningId);
+        input.addEventListener("keyup", function (e) {
+            if (e.getModifierState("CapsLock")) {
+                warning.textContent = "Caps Lock açık.";
+                warning.classList.remove("d-none");
+                warning.classList.add("text-muted", "fst-italic");
+            } else {
+                warning.classList.add("d-none");
+            }
+        });
+    }
+    addCapsLockWarning("loginPassword", "capsWarningLogin");
+    addCapsLockWarning("regPassword", "capsWarningRegister");
+
+    const loginForm = document.getElementById("loginForm");
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(loginForm);
+            const errorDiv = document.getElementById("loginError");
+
+            // Önce temizle
+            errorDiv.classList.add("d-none");
+            errorDiv.innerHTML = "";
+
+            const response = await fetch(loginForm.action, {
+                method: "POST",
+                body: formData
+            });
+
+            const contentType = response.headers.get("content-type") || "";
+
+            // 🔹 1) JSON geldiyse – Risk/MFA/Success senaryoları
+            if (contentType.includes("application/json")) {
+                let result;
+                try {
+                    result = await response.json();
+                } catch {
+                    errorDiv.innerHTML = `
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            Sunucu hatası oluştu.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>`;
+                    errorDiv.classList.remove("d-none");
+                    return;
+                }
+
+                // 1) HIGH RISK — giriş tamamen engellenmiş
+                if (result.block === true) {
+                    console.warn("HIGH RISK BLOCK", result);
+
+                    errorDiv.innerHTML = `
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>Giriş Engellendi!</strong><br>
+                            Sistem bu oturumu riskli olarak değerlendirdi.<br><br>
+                            <b>Risk Tipi:</b> ${result.riskType || "-"}<br>
+                            <b>Skor:</b> ${result.score || "-"}<br><br>
+                            ${result.message || "Giriş güvenlik nedeniyle engellendi."}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>`;
+                    errorDiv.classList.remove("d-none");
+
+                    if (result.resetCaptcha && typeof grecaptcha !== "undefined") {
+                        grecaptcha.reset();
+                    }
+                    return;
+                }
+
+                // 2) FORCE MFA — kullanıcı MFA kapalı olsa bile zorla
+                if (result.forceMfa === true && result.twoFactorRequired === true) {
+                    if (result.redirectUrl) {
+                        window.location.href = result.redirectUrl;
+                    } else {
+                        console.warn("MFA required but redirectUrl yok", result);
+                    }
+                    return;
+                }
+
+                // 3) NORMAL 2FA — email veya TOTP doğrulama
+                if (result.twoFactorRequired === true) {
+                    if (result.redirectUrl) {
+                        window.location.href = result.redirectUrl;
+                    } else {
+                        console.warn("twoFactorRequired true ama redirectUrl yok", result);
+                    }
+                    return;
+                }
+
+                // 4) SUCCESS — direkt giriş
+                if (result.success === true) {
+                    if (result.redirectUrl) {
+                        window.location.href = result.redirectUrl;
+                    } else {
+                        window.location.reload();
+                    }
+                    return;
+                }
+
+                // 5) NORMAL LOGIN ERROR
+                errorDiv.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        ${result.message?.value || result.message || "Giriş başarısız."}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>`;
+                errorDiv.classList.remove("d-none");
+
+                if (result.resetCaptcha && typeof grecaptcha !== "undefined") {
+                    grecaptcha.reset();
+                }
+                return;
+            }
+
+            // 🔹 2) JSON DEĞİLSE → View/Redirect gelmiştir (ör: MFA sayfası)
+            const html = await response.text();
+            document.open();
+            document.write(html);
+            document.close();
+        });
+    }
+    
+    const registerForm = document.getElementById("registerForm");
+    if (registerForm) {
+        registerForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(registerForm);
+            const response = await fetch(registerForm.action, {
+                method: "POST",
+                body: formData
+            });
+
+            //backend bazen jsn bazen view döner ikisini de yakala
+            const contentType = response.headers.get("content-type");
+            const errorDiv = document.getElementById("registerError");
+
+            if (contentType && contentType.includes("application/json")) {
+                const result = await response.json();
+                if (result.success) {
+                    window.location.href = result.redirectUrl;
+                }else{
+                    //önce eski içeriği temizle
+                    errorDiv.innerHTML = "";
+
+                    //bootstrap allert şeklinde yaz
+                   errorDiv.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        ${result.message || "Kayıt başarısız."}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    `;
+                    errorDiv.classList.remove("d-none");
+
+                   //captcha yeiden etkinleştirme
+                   if (result.resetCaptcha && typeof grecaptcha !== "undefined") {
+                       grecaptcha.reset();
+                   }
+                }
+            }else {
+                //view döndyse örne örneğin şifre kurallaarı hatası
+                const html = await response.text();
+                document.open();
+                document.write(html);
+                document.close();
+            }
+
+        });
+    }
+
+})();
+</script>
+
+<style>
+.password-rules {
+    display: none;
+    position: absolute;
+    top: -130px;
+    left: 30px;
+    right: auto;
+    background: rgba(40, 40, 40, 0.95);
+    color: #aaa;
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 100;
+    width: 230px;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#pwdInfoIcon:hover + #pwdInfoBox,
+#pwdInfoBox:hover {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+.rule-item {
+    margin: 2px 0;
+    color: #888;
+    font-size: 13px;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+.rule-item.valid {
+    text-decoration: line-through;
+    color:#888;
+}
+#pwdStrengthBar {
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@@fingerprintjs/fingerprintjs@3/dist/fp.min.js"></script>
+<script>
+   
+    window.addEventListener("load", function () {
+        if (typeof FingerprintJS !== "undefined") {
+            FingerprintJS.load()
+                .then(fp => fp.get())
+                .then(result => {
+                    const visitorId = result.visitorId;
+                    const input = document.getElementById('deviceFingerprint');
+                    if (input) {
+                        input.value = visitorId;
+                        console.log("FingerprintJS aktif → Cihaz ID:", visitorId);
+                    }
+                })
+                .catch(err => console.error("FingerprintJS hata:", err));
+        } else {
+            console.error("FingerprintJS yüklenemedi!");
+        }
+    });
+</script>

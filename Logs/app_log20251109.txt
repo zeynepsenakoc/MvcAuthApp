@@ -1,0 +1,46 @@
+2025-11-09 00:24:54.701 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 00:24:54.704 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0053ms - processed: 0 items - remaining: 1 items
+2025-11-09 00:40:39.491 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 00:40:39.492 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0016ms - processed: 0 items - remaining: 1 items
+2025-11-09 00:40:49.492 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 00:40:49.493 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0025ms - processed: 0 items - remaining: 1 items
+2025-11-09 00:40:59.494 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 00:40:59.494 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.002ms - processed: 0 items - remaining: 1 items
+2025-11-09 01:15:28.406 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 01:15:28.406 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0024ms - processed: 0 items - remaining: 1 items
+2025-11-09 01:41:25.934 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 01:41:25.935 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0021ms - processed: 0 items - remaining: 1 items
+2025-11-09 01:41:35.936 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 01:41:35.936 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.002ms - processed: 0 items - remaining: 1 items
+2025-11-09 01:41:45.937 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 01:41:45.937 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0022ms - processed: 0 items - remaining: 1 items
+2025-11-09 01:59:28.212 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 01:59:28.213 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0026ms - processed: 0 items - remaining: 1 items
+2025-11-09 02:33:13.766 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 02:33:13.767 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0022ms - processed: 0 items - remaining: 1 items
+2025-11-09 02:50:46.538 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 02:50:46.539 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0022ms - processed: 0 items - remaining: 1 items
+2025-11-09 02:50:56.540 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 02:50:56.540 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.002ms - processed: 0 items - remaining: 1 items
+2025-11-09 02:51:06.543 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 02:51:06.543 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0018ms - processed: 0 items - remaining: 1 items
+2025-11-09 03:07:18.761 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 03:07:18.761 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.002ms - processed: 0 items - remaining: 1 items
+2025-11-09 03:39:54.301 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 03:39:54.302 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0022ms - processed: 0 items - remaining: 1 items
+2025-11-09 03:51:38.311 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 03:51:38.311 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.003ms - processed: 0 items - remaining: 1 items
+2025-11-09 03:51:48.314 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 03:51:48.314 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.002ms - processed: 0 items - remaining: 1 items
+2025-11-09 03:51:58.317 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 03:51:58.318 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.002ms - processed: 0 items - remaining: 1 items
+2025-11-09 04:09:25.446 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 04:09:25.447 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0028ms - processed: 0 items - remaining: 1 items
+2025-11-09 04:42:39.000 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 04:42:39.001 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0029ms - processed: 0 items - remaining: 1 items
+2025-11-09 04:59:18.765 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 04:59:18.767 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0025ms - processed: 0 items - remaining: 1 items
+2025-11-09 04:59:28.768 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 04:59:28.769 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.0021ms - processed: 0 items - remaining: 1 items
+2025-11-09 04:59:38.769 +03:00 [DBG] Starting HttpMessageHandler cleanup cycle with 1 items
+2025-11-09 04:59:38.770 +03:00 [DBG] Ending HttpMessageHandler cleanup cycle after 0.5786ms - processed: 1 items - remaining: 0 items

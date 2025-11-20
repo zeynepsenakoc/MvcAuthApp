@@ -1,0 +1,183 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["TwoFactorVerificationTitle"];
+    var expireUnix = ViewBag.ExpireUnix ?? 0;
+    var maskedEmail = ViewBag.MaskedEmail ?? "";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-3 verify-card">
+                <div class="card-body p-5">
+                    <h4 class="text-center mb-4 fw-bold">
+                        <i class="bi bi-shield-lock me-2"></i> @T["TwoFactorVerificationHeader"]
+                    </h4>
+
+                    <p class="text-muted text-center">
+                        <i class="bi bi-envelope-fill me-1"></i>
+                        @T["CodeSentTo"] <strong>@maskedEmail</strong>.
+                    </p>
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger text-center">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            @TempData["Error"]
+                        </div>
+                    }
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-success text-center">
+                            <i class="bi bi-check-circle-fill me-1"></i>
+                            @TempData["Message"]
+                        </div>
+                    }
+
+                    <!-- Doğrulama Formu -->
+                    <form asp-action="Verify2FA" method="post" class="mb-3">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" id="deviceFingerprint" name="deviceFingerprint" value="" />
+                        <div class="mb-4">
+                            <label for="code" class="form-label fw-semibold">@T["VerificationCodeLabel"]</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-key"></i></span>
+                                <input type="text" name="code" id="code" class="form-control" maxlength="6" 
+                                       required placeholder="123456" />
+                            </div>
+                            <small class="form-text">@T["EnterSixDigitCode"]</small>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success fw-semibold">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> @T["CompleteLogin"]
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Yeniden Gönder -->
+                    <form asp-action="ResendTwoFactorCode" method="post" class="text-center">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-link text-decoration-none">
+                            <i class="bi bi-arrow-repeat me-1"></i> @T["ResendCode"]
+                        </button>
+                    </form>
+
+                    <!-- Sayaç -->
+                    <div class="mt-3 text-center">
+                        <small id="timerText" class="fw-semibold"></small>
+                    </div>
+
+                    <hr />
+                    <div class="text-center">
+                        <a asp-action="LoginRegister" asp-controller="Auth" class="text-decoration-none">
+                            <i class="bi bi-arrow-left-circle me-1"></i> @T["BackToLogin"]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+@section Scripts {
+    <script>
+        const expireUnix = @expireUnix;
+        if (expireUnix > 0) {
+            function updateTimer() {
+                const now = Date.now();
+                const diff = Math.floor((expireUnix - now) / 1000);
+                const el = document.getElementById("timerText");
+
+                if (diff > 0) {
+                    const m = Math.floor(diff / 60);
+                    const s = diff % 60;
+                    el.innerText = "@T["CodeValidFor"]" + " " + m + " @T["Minutes"] " + s + " @T["Seconds"]";
+                } else {
+                    el.innerText = "@T["CodeExpired"]";
+                    clearInterval(timer);
+                }
+            }
+            updateTimer();
+            const timer = setInterval(updateTimer, 1000);
+        }
+    </script>
+}
+
+<style>
+@@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212 !important;
+        color: #e0e0e0 !important;
+    }
+    .verify-card {
+        background-color: #1e1e1e !important;
+        color: #e0e0e0 !important;
+    }
+    .form-control {
+        background-color: #2a2a2a;
+        border: 1px solid #444;
+        color: #fff;
+    }
+    .form-control:focus {
+        border-color: #0d6efd;
+        background-color: #333;
+        box-shadow: none;
+    }
+    .input-group-text {
+        background-color: #2a2a2a;
+        border: 1px solid #444;
+        color: #bbb;
+    }
+    .btn-success {
+        background-color: #28a745 !important;
+        border: none;
+    }
+    .btn-success:hover {
+        background-color: #218838 !important;
+    }
+    .btn-link {
+        color: #0dcaf0 !important;
+    }
+    .alert-danger {
+        background-color: #661d1d;
+        color: #ffbaba;
+        border: none;
+    }
+    .alert-success {
+        background-color: #1d6633;
+        color: #baffc9;
+        border: none;
+    }
+    hr {
+        border-top: 1px solid #444;
+    }
+}
+</style>
+
+</style>
+
+<!-- FINGERPRINTJS – 2FA SAYFASINDA DA ÇALIŞSIN -->
+<script src="https://cdn.jsdelivr.net/npm/@@fingerprintjs/fingerprintjs@3/dist/fp.min.js"></script>
+<script>
+    window.addEventListener("load", function () {
+        if (typeof FingerprintJS !== "undefined") {
+            FingerprintJS.load()
+                .then(fp => fp.get())
+                .then(result => {
+                    const visitorId = result.visitorId;
+                    const input = document.getElementById('deviceFingerprint');
+                    if (input) {
+                        input.value = visitorId;
+                        console.log("2FA sayfası → FingerprintJS aktif, ID:", visitorId);
+                    }
+                })
+                .catch(() => {});
+        }
+    });
+</script>

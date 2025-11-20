@@ -1,0 +1,120 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["RecoveryCodesTitle"];
+    var recoveryCodes = ViewBag.RecoveryCodes as List<string> ?? new List<string>();
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <!-- Başlık -->
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-lock text-primary" style="font-size:3rem;"></i>
+                        <h3 class="fw-bold mt-2">@T["RecoveryCodesHeader"]</h3>
+                        <p class="text-muted">
+                            @T["RecoveryCodesDescription1"]
+                            <br />
+                            <strong>@T["RecoveryCodesDescription2"]</strong>
+                        </p>
+                    </div>
+
+                    <!-- Alertler -->
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-success text-center">@TempData["Message"]</div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger text-center">@TempData["Error"]</div>
+                    }
+                    @if (TempData["Info"] != null)
+                    {
+                        <div class="alert alert-info text-center">@TempData["Info"]</div>
+                    }
+
+                    <!-- Kodlar -->
+                    @if (recoveryCodes.Count > 0)
+                    {
+                        <div class="alert alert-light border">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="fw-bold m-0">@T["CodeListTitle"]</h6>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-secondary me-2" onclick="copyAllCodes()">
+                                        <i class="bi bi-clipboard"></i> @T["CopyAll"]
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="downloadCodes()">
+                                        <i class="bi bi-download"></i> @T["DownloadTxt"]
+                                    </button>
+                                </div>
+                            </div>
+                            <ul class="list-unstyled row row-cols-2 g-2">
+                                @foreach (var code in recoveryCodes)
+                                {
+                                    <li class="col d-flex justify-content-between align-items-center">
+                                        <code class="fs-6">@code</code>
+                                        <button type="button" class="btn btn-sm btn-light border"
+                                                onclick="copyCode('@code')">
+                                            <i class="bi bi-clipboard"></i>
+                                        </button>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning text-center">
+                            @T["NoRecoveryCodesWarning"]
+                        </div>
+                    }
+
+                    <!-- Yeni Kod Üret -->
+                    <form asp-action="GenerateNewRecoveryCodes" method="post" class="mt-3">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-primary w-100 fw-bold"
+                                onclick="return confirm('@T["ConfirmGenerateNewCodes"]')">
+                            <i class="bi bi-arrow-clockwise me-2"></i> @T["GenerateNewCodes"]
+                        </button>
+                    </form>
+
+                    <!-- Geri -->
+                    <div class="mt-4 text-center">
+                        <a asp-controller="Profile" asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-2"></i> @T["GoBack"]
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function copyCode(code) {
+            navigator.clipboard.writeText(code);
+            alert("@T["CodeCopied"]" + ": " + code);
+        }
+        function copyAllCodes() {
+            const codes = Array.from(document.querySelectorAll("code")).map(el => el.innerText).join("\n");
+            navigator.clipboard.writeText(codes);
+            alert("@T["AllCodesCopied"]");
+        }
+        function downloadCodes() {
+            const codes = Array.from(document.querySelectorAll("code")).map(el => el.innerText).join("\n");
+            const blob = new Blob([codes], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "recovery-codes.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+}

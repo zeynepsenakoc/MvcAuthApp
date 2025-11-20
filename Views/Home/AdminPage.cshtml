@@ -1,0 +1,13 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["AdminPanelTitle"];
+}
+
+<div class="container mt-4">
+    <div class="alert alert-primary">
+        <h4 class="mb-1">@T["WelcomeAdmin", ViewBag.Username]</h4>
+        <small>@T["AdminOnlyPageNotice"]</small>
+    </div>
+</div>

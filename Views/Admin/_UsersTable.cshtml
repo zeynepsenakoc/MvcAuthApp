@@ -1,0 +1,71 @@
+@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+@model List<MvcAuthApp.Controllers.AdminUserListItemVM>
+
+@foreach (var u in Model)
+{
+    <tr>
+        <td>@u.Id</td>
+        <td>@u.Username</td>
+        <td>@u.Email</td>
+        <td>
+            <span class="js-email-badge">
+                @if (u.EmailConfirmed)
+                {
+                    <span class="badge bg-success">@T["Verified"]</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">@T["Pending"]</span>
+                }
+            </span>
+        </td>
+        <td>@u.Role</td>
+        <td>@u.ActiveSessions</td>
+        <td class="js-failed">@u.FailedLoginAttempts</td>
+        <td>
+            <span class="js-lock-badge">
+                @if (u.LockoutEnd.HasValue && u.LockoutEnd > DateTime.UtcNow)
+                {
+                    <span class="badge bg-danger">
+                        @T["Locked"] (@(u.LockoutEnd?.ToLocalTime().ToString("dd.MM.yyyy HH:mm")))
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-success">@T["Open"]</span>
+                }
+            </span>
+        </td>
+        <td>
+            <!-- Kilit Aç -->
+            <form class="d-inline js-unlock-form" data-id="@u.Id" data-username="@u.Username">
+                <button type="button"
+                        class="btn btn-sm btn-outline-secondary js-unlock-btn"
+                        data-bs-toggle="tooltip" title="@T["Unlock"]"
+                        @(u.LockoutEnd.HasValue && u.LockoutEnd > DateTime.UtcNow ? "" : "disabled")>
+                    <i class="bi bi-unlock"></i>
+                </button>
+            </form>
+
+            <!-- Sil -->
+            <form class="d-inline js-delete-form" data-id="@u.Id" data-username="@u.Username">
+                <button type="button"
+                        class="btn btn-sm btn-outline-danger js-delete-btn"
+                        data-bs-toggle="tooltip" title="@T["Delete"]">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </form>
+
+            <!-- Email Doğrula -->
+            <form class="d-inline js-confirm-form" data-id="@u.Id" data-username="@u.Username">
+                <button type="button"
+                        class="btn btn-sm btn-outline-success js-confirm-btn"
+                        data-bs-toggle="tooltip" title="@T["ConfirmEmail"]"
+                        @(u.EmailConfirmed ? "disabled" : "")>
+                    <i class="bi bi-envelope-check"></i>
+                </button>
+            </form>
+        </td>
+    </tr>
+}

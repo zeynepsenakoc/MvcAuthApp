@@ -1,0 +1,9 @@
+﻿@using MvcAuthApp.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> T
+
+@{
+    ViewData["Title"] = T["PrivacyPolicyTitle"];
+}
+
+<h1>@T["PrivacyPolicyTitle"]</h1>
+<p>@T["PrivacyPolicyDescription"]</p>
